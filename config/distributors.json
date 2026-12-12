@@ -137,6 +137,7 @@
     "brand_col": "Brand",
     "price_cols": ["Price"],
     "rrp_cols": ["Default Price"],
-    "quantity_col": "Available Quantity"
+    "quantity_col": "Available Quantity",
+    "quantity_offset": -1
   }
 }

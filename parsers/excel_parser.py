@@ -182,6 +182,10 @@ class ExcelParser:
                 else:
                     quantity = self.config.get("quantity_default", 1)
 
+                qty_offset = int(self.config.get("quantity_offset", 0) or 0)
+                if qty_offset:
+                    quantity = max(0, quantity + qty_offset)
+
                 # ბრენდის ამოღება
                 brand_col = self.config.get("brand_col")
                 brand = str(row.get(brand_col, "Unknown")).strip() if brand_col in row else "Unknown"

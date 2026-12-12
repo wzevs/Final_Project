@@ -6,8 +6,8 @@
 
 Python/Streamlit აპლიკაცია კომპიუტერული ტექნიკის ინვენტარისა და ფასების მართვისთვის. მონაცემები მოდის:
 
-- **Excel ფაილებიდან** — ERC, Oasis, VRTX (`data/distributor_files/`)
-- **REST API-დან** — GITEC B2B
+- **Excel ფაილებიდან** — ERC, Oasis, Yversy (`data/distributor_files/`)
+- **REST/SOAP API-დან** — VRTX, GITEC, Alta
 - **Storera Excel upload-ით** — მარაგების განახლება ე-კომერციისთვის
 
 ყველა მონაცემი ინახება **SQLite** (`inventory.db`).
@@ -54,7 +54,7 @@ Streamlit UI  ←  load_inventory_df()  ←  fetch_products_dataframe()
 ### UI ფუნქციები (`app.py`)
 
 - `render_inventory_ui(db)` — სინქრონიზაცია, ფილტრები, ცხრილი, CSV export
-- `render_storera_ui(db)` — Storera Excel upload, მარაგის ოპტიმიზაცია, ცვლილებების რეპორტი
+- `render_storera_ui(db)` — Storera Excel upload, მარაგის სინქრონიზაცია, ცვლილებების/დაუსმეჩებელი რეპორტი
 
 `main.py` იმპორტებს ამ ფუნქციებს `app.py`-დან. **`if __name__ == "__main__"` ბლოკი `app.py`-ში არ გაეშვება** იმპორტისას.
 
@@ -64,22 +64,22 @@ Streamlit UI  ←  load_inventory_df()  ←  fetch_products_dataframe()
 
 ### სინქრონიზაცია (`utils/data_loader.py`)
 
-1. `sync_inventory()` — Excel ფოლდერი + GITEC API → ბაზაში ჩაწერა
+1. `sync_inventory()` — Excel ფოლდერი + VRTX/GITEC/Alta API → ბაზაში ჩაწერა
 2. `load_inventory_df()` — `@st.cache_data(ttl=600)` — ბაზიდან წაკითხვა
 
 **Cache:** სინქრონიზაციის შემდეგ ყოველთვის გამოიძახე `load_inventory_df.clear()`.
 
 ### იმპორტი (`services/product_service.py`)
 
-- დისტრიბუტორი განისაზღვრება ფაილის სახელით (`erc`, `oasis`, `vrtx`)
+- დისტრიბუტორი განისაზღვრება ფაილის სახელით (`erc`, `oasis`, `yversy`)
 - იმპორტამდე: `delete_products_by_distributor(distributor)` — ძველი ჩანაწერების წაშლა
 - შენახვამდე: `Product.validate()`
 
 ### Storera (`services/storera_service.py`)
 
-- Storera Excel სვეტები: `სახელი`, `რაოდენობა`, `კატეგორია`, `აქტიური`
+- Storera Excel სვეტები: `სახელი`, `რაოდენობა`, `კატეგორია`, `აქტიური`, `შიდა კოდი`, `1C / FINA / FMG`
 - PC build კატეგორიები **არ შეხება**: `სათამაშო/სარენდერო`, `პრემიალური`, `საოფისე`
-- **ამჟამინდელი matching:** სახელის fuzzy + model code extraction (პრობლემატური — იხ. Roadmap)
+- **ამჟამინდელი matching:** ჯერ `1C / FINA / FMG ↔ VRTX კოდი`, შემდეგ `შიდა კოდი ↔ SKU` (სახელის fuzzy matching არ გამოიყენება)
 
 ---
 
@@ -97,6 +97,8 @@ Streamlit UI  ←  load_inventory_df()  ←  fetch_products_dataframe()
 | rrp_price | REAL | |
 | category | TEXT | |
 | distributor | TEXT | |
+| sku | TEXT | |
+| distributor_code | TEXT | |
 
 **Unique index:** `(name, distributor)`
 
@@ -125,7 +127,7 @@ UI-ში სვეტები ქართულად: `ბრენდი`, 
 
 Excel სვეტების mapping: `name_col`, `brand_col`, `price_cols`, `quantity_col`, `category_col`, keywords/filters.
 
-**ERC მაგალითი:** `Name`, `Brand`, `Model` (SKU — ჯერ არ ინახება ბაზაში, იხ. Roadmap), `Quantity`, `PROMO PRICE GEL`.
+**ERC მაგალითი:** `Name`, `Brand`, `Model` (ინახება SKU-ად), `Quantity`, `PROMO PRICE GEL`.
 
 ---
 
@@ -174,20 +176,14 @@ Dependencies: `Requirements.txt` (ფაილის სახელი capital 
 
 ## ცნობილი პრობლემები და Roadmap
 
-### აქტუალური პრობლემა: Storera matching
+### აქტუალური პრიორიტეტები
 
-Storera-სა და მომწოდებლებს შორის შედარება **სახელით** ხდება (`rapidfuzz`), რაც ხშირად არასწორ შედეგს იძლევა.
+1. `sku_mappings` ცხრილი — Storera კოდების პერსისტენტური მეხსიერება
+2. დაუსმეჩებელი პროდუქტების queue/UI — manual review workflow
+3. Alta `item` fallback (`1C / FINA / FMG`) — საჭიროების შემთხვევაში დამატება
+4. Best Price Dashboard — SKU-ზე მომწოდებლების შედარება
 
-**დაგეგმილი გადაწყვეტა (პრიორიტეტი):**
-
-1. `Product.sku` + DB სვეტი `sku`
-2. ERC `Model` სვეტის იმპორტი (`distributors.json` → `model_col`)
-3. Storera Excel-ში ხელით დამატებული `SKU` სვეტიდან exact match
-4. დაუსმეჩებელი პროდუქტები → manual review queue (მარაგი **არ** იცვლება)
-5. `sku_mappings` ცხრილი — Storera სახელი → SKU პერსისტენტური mapping
-6. Best Price Dashboard — SKU-ზე მომწოდებლების შედარება
-
-აგენტმა SKU-სთან დაკავშირებული ცვლილებები უნდა გააკეთოს ამ გეგმის მიხედვით, fuzzy name matching-ის წაშლით Storera stock update-ისთვის.
+**შენიშვნა:** Storera stock update-ში სახელი/fuzzy matching არ უნდა დაბრუნდეს.
 
 ### სხვა roadmap (`readme.md`)
 

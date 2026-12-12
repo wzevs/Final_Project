@@ -1,21 +1,26 @@
 import os
+
 import requests
 from dotenv import load_dotenv
+
 from models.product import Product
 from utils.logger import logger
 
 # ტვირთავს მონაცემებს .env ფაილიდან
 load_dotenv()
 
+DEFAULT_TIMEOUT = 120
+
 
 class GitecClient:
     def __init__(self):
         self.base_url = "https://b2b.gitec.ge/restapi/products"
+        self.timeout = int(os.getenv("GITEC_API_TIMEOUT", str(DEFAULT_TIMEOUT)))
 
         # მონაცემები მოაქვს .env-დან, თუ იქ არ არის - იყენებს ცარიელ სტრინგს
         self.headers = {
             "username": os.getenv("GITEC_USERNAME", ""),
-            "password": os.getenv("GITEC_PASSWORD", "")
+            "password": os.getenv("GITEC_PASSWORD", ""),
         }
 
         # GITEC-ისთვის მორგებული საკვანძო სიტყვები
@@ -40,12 +45,20 @@ class GitecClient:
         return "Other"
 
     def fetch_products(self) -> list[Product]:
-        logger.info("GITEC API-დან მონაცემების წამოღება დაიწყო...")
+        logger.info(
+            "GITEC API-დან მონაცემების წამოღება დაიწყო (timeout=%ss)...",
+            self.timeout,
+        )
+        if not self.headers.get("username") or not self.headers.get("password"):
+            logger.warning("GITEC API: credentials არ არის .env-ში, გამოტოვება")
+            return []
+
         try:
             response = requests.get(
                 self.base_url,
                 headers=self.headers,
-                params={"language": "ge"}
+                params={"language": "ge"},
+                timeout=(15, self.timeout),
             )
             response.raise_for_status()
             data = response.json()
@@ -97,6 +110,12 @@ class GitecClient:
             logger.info(f"GITEC API: წარმატებით დამუშავდა {len(products)} კომპონენტი.")
             return products
 
-        except Exception as e:
+        except requests.Timeout as e:
+            logger.error("GITEC API timeout (%ss): %s", self.timeout, e)
+            raise
+        except requests.RequestException as e:
             logger.error(f"GITEC API შეცდომა: {e}")
+            raise
+        except Exception as e:
+            logger.error(f"GITEC API დამუშავების შეცდომა: {e}")
             return []

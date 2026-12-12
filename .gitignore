@@ -17,6 +17,12 @@ env/
 inventory.db
 .env
 
+# Cloudflare Tunnel secrets (cert / credentials)
+.cloudflared/
+cloudflare/credentials/
+cloudflare/config.yml
+*.pem
+
 # OS files
 .DS_Store
 Thumbs.db
@@ -29,3 +35,6 @@ _inspect_out.txt
 data/distributor_files/*.xlsx
 data/distributor_files/*.xls
 data/*.csv
+
+# ლოგები
+logs/

@@ -1,0 +1,3288 @@
+{
+ "_comment": "Backend category tree. Leaves are what products get; groups only group them. aliases: supplier raw category (lowercase) -> leaf, or list of candidate leaves decided by name rules. name_rules are tried in order; first match wins.",
+ "fallback": "needs_review",
+ "groups": [
+  {
+   "id": "computers",
+   "ka": "კომპიუტერები",
+   "en": "Computers",
+   "order": 1,
+   "icon": "💻",
+   "visible_on_site": true,
+   "leaves": [
+    {
+     "id": "laptops",
+     "ka": "ლეპტოპები",
+     "en": "Laptops"
+    },
+    {
+     "id": "desktops",
+     "ka": "დესკტოპები",
+     "en": "Desktops"
+    },
+    {
+     "id": "aio",
+     "ka": "მონობლოკები",
+     "en": "All-in-One"
+    },
+    {
+     "id": "mini_pc",
+     "ka": "მინი კომპიუტერები",
+     "en": "Mini PCs"
+    },
+    {
+     "id": "tablets",
+     "ka": "პლანშეტები",
+     "en": "Tablets"
+    },
+    {
+     "id": "handhelds",
+     "ka": "პორტატული კონსოლები",
+     "en": "Handheld consoles"
+    }
+   ]
+  },
+  {
+   "id": "pc_components",
+   "ka": "კომპიუტერის ნაწილები",
+   "en": "PC components",
+   "order": 2,
+   "icon": "🔧",
+   "visible_on_site": true,
+   "leaves": [
+    {
+     "id": "cpu",
+     "ka": "პროცესორები",
+     "en": "Processors"
+    },
+    {
+     "id": "motherboards",
+     "ka": "დედა დაფები",
+     "en": "Motherboards"
+    },
+    {
+     "id": "gpu",
+     "ka": "ვიდეო ბარათები",
+     "en": "Video cards"
+    },
+    {
+     "id": "ram",
+     "ka": "ოპერატიული მეხსიერება",
+     "en": "RAM"
+    },
+    {
+     "id": "ssd",
+     "ka": "SSD დისკები",
+     "en": "Internal SSD"
+    },
+    {
+     "id": "hdd",
+     "ka": "HDD დისკები",
+     "en": "Internal HDD"
+    },
+    {
+     "id": "psu",
+     "ka": "კვების ბლოკები",
+     "en": "Power supplies"
+    },
+    {
+     "id": "cases",
+     "ka": "ქეისები",
+     "en": "Cases"
+    },
+    {
+     "id": "cpu_air_coolers",
+     "ka": "პროცესორის ქულერები",
+     "en": "CPU air coolers"
+    },
+    {
+     "id": "liquid_coolers",
+     "ka": "წყლის გაგრილება",
+     "en": "Liquid coolers"
+    },
+    {
+     "id": "case_fans",
+     "ka": "ქეისის ქულერები",
+     "en": "Case fans"
+    },
+    {
+     "id": "thermal_paste",
+     "ka": "თერმოპასტა",
+     "en": "Thermal paste"
+    },
+    {
+     "id": "case_accessories",
+     "ka": "ქეისის აქსესუარები",
+     "en": "GPU supports and case accessories"
+    },
+    {
+     "id": "pc_internal_cables",
+     "ka": "PC შიდა კაბელები",
+     "en": "Internal cables"
+    },
+    {
+     "id": "odd",
+     "ka": "ოპტიკური დისკწამყვანები",
+     "en": "Optical drives"
+    },
+    {
+     "id": "pci_cards",
+     "ka": "გაფართოების ბარათები",
+     "en": "Expansion cards"
+    },
+    {
+     "id": "server_parts",
+     "ka": "სერვერის ნაწილები",
+     "en": "Server parts"
+    }
+   ]
+  },
+  {
+   "id": "monitors",
+   "ka": "მონიტორები",
+   "en": "Monitors",
+   "order": 3,
+   "icon": "🖥️",
+   "visible_on_site": true,
+   "leaves": [
+    {
+     "id": "monitors",
+     "ka": "მონიტორები",
+     "en": "Monitors"
+    },
+    {
+     "id": "monitor_mounts",
+     "ka": "მონიტორის სადგამები",
+     "en": "Monitor arms and stands"
+    },
+    {
+     "id": "monitor_accessories",
+     "ka": "მონიტორის აქსესუარები",
+     "en": "Monitor accessories"
+    }
+   ]
+  },
+  {
+   "id": "peripherals",
+   "ka": "პერიფერია",
+   "en": "Peripherals",
+   "order": 4,
+   "icon": "🖱️",
+   "visible_on_site": true,
+   "leaves": [
+    {
+     "id": "mice",
+     "ka": "მაუსები",
+     "en": "Mice"
+    },
+    {
+     "id": "keyboards",
+     "ka": "კლავიატურები",
+     "en": "Keyboards"
+    },
+    {
+     "id": "kb_mouse_combos",
+     "ka": "კლავიატურა + მაუსი",
+     "en": "Keyboard and mouse sets"
+    },
+    {
+     "id": "mouse_pads",
+     "ka": "მაუსპედი",
+     "en": "Mouse pads"
+    },
+    {
+     "id": "wrist_rests",
+     "ka": "მაჯის საყრდენები",
+     "en": "Wrist rests"
+    },
+    {
+     "id": "webcams",
+     "ka": "ვებკამერები",
+     "en": "Webcams"
+    },
+    {
+     "id": "gamepads",
+     "ka": "ჯოისტიკები",
+     "en": "Gamepads and joysticks"
+    },
+    {
+     "id": "presenters",
+     "ka": "პრეზენტერები",
+     "en": "Presenters"
+    },
+    {
+     "id": "graphic_tablets",
+     "ka": "გრაფიკული პლანშეტები",
+     "en": "Graphic tablets"
+    }
+   ]
+  },
+  {
+   "id": "audio",
+   "ka": "აუდიო",
+   "en": "Audio",
+   "order": 5,
+   "icon": "🎧",
+   "visible_on_site": true,
+   "leaves": [
+    {
+     "id": "headphones",
+     "ka": "ყურსასმენები",
+     "en": "Headphones and headsets"
+    },
+    {
+     "id": "speakers",
+     "ka": "დინამიკები",
+     "en": "Speakers"
+    },
+    {
+     "id": "microphones",
+     "ka": "მიკროფონები",
+     "en": "Microphones"
+    }
+   ]
+  },
+  {
+   "id": "portable_storage",
+   "ka": "გარე მეხსიერება",
+   "en": "Portable storage",
+   "order": 6,
+   "icon": "💾",
+   "visible_on_site": true,
+   "leaves": [
+    {
+     "id": "external_drives",
+     "ka": "გარე დისკები",
+     "en": "External SSD and HDD"
+    },
+    {
+     "id": "flash_drives",
+     "ka": "ფლეშ მეხსიერება",
+     "en": "USB flash drives"
+    },
+    {
+     "id": "memory_cards",
+     "ka": "მეხსიერების ბარათები",
+     "en": "Memory cards"
+    },
+    {
+     "id": "card_readers",
+     "ka": "ბარათის წამკითხველები",
+     "en": "Card readers"
+    }
+   ]
+  },
+  {
+   "id": "cables",
+   "ka": "კაბელები და ადაპტერები",
+   "en": "Cables and adapters",
+   "order": 7,
+   "icon": "🔌",
+   "visible_on_site": true,
+   "leaves": [
+    {
+     "id": "video_cables",
+     "ka": "ვიდეო კაბელები",
+     "en": "Video cables"
+    },
+    {
+     "id": "usb_cables",
+     "ka": "USB და Type-C კაბელები",
+     "en": "USB and Type-C cables"
+    },
+    {
+     "id": "lightning_cables",
+     "ka": "Lightning კაბელები",
+     "en": "Lightning cables"
+    },
+    {
+     "id": "network_cables",
+     "ka": "ქსელის კაბელები",
+     "en": "Network cables"
+    },
+    {
+     "id": "audio_cables",
+     "ka": "აუდიო კაბელები",
+     "en": "Audio cables"
+    },
+    {
+     "id": "power_cords",
+     "ka": "კვების კაბელები",
+     "en": "Power cords"
+    },
+    {
+     "id": "adapters",
+     "ka": "ადაპტერები და გადამყვანები",
+     "en": "Adapters and converters"
+    },
+    {
+     "id": "splitters",
+     "ka": "სპლიტერები და სვიჩები",
+     "en": "Splitters and switches"
+    },
+    {
+     "id": "cable_management",
+     "ka": "კაბელის ორგანაიზერები",
+     "en": "Cable management"
+    }
+   ]
+  },
+  {
+   "id": "hubs_network",
+   "ka": "ჰაბები და ქსელი",
+   "en": "Hubs and networking",
+   "order": 8,
+   "icon": "🌐",
+   "visible_on_site": true,
+   "leaves": [
+    {
+     "id": "usb_hubs",
+     "ka": "USB ჰაბები",
+     "en": "USB hubs"
+    },
+    {
+     "id": "docking_stations",
+     "ka": "დოკ-სადგურები",
+     "en": "Docking stations"
+    },
+    {
+     "id": "network_adapters",
+     "ka": "Wi-Fi და LAN ადაპტერები",
+     "en": "Wi-Fi and LAN adapters"
+    },
+    {
+     "id": "routers",
+     "ka": "როუტერები",
+     "en": "Routers"
+    },
+    {
+     "id": "network_switches",
+     "ka": "ქსელის სვიჩები",
+     "en": "Network switches"
+    },
+    {
+     "id": "wireless_bridges",
+     "ka": "უსადენო ხიდები და წვდომის წერტილები",
+     "en": "Access points and wireless bridges"
+    },
+    {
+     "id": "network_accessories",
+     "ka": "ქსელის აქსესუარები (SFP, პანელები)",
+     "en": "Network accessories (SFP, patch panels)"
+    },
+    {
+     "id": "racks",
+     "ka": "სერვერის კარადები",
+     "en": "Racks and cabinets"
+    },
+    {
+     "id": "nas",
+     "ka": "ქსელური საცავები (NAS)",
+     "en": "NAS"
+    },
+    {
+     "id": "ip_phones",
+     "ka": "IP ტელეფონები",
+     "en": "IP phones"
+    }
+   ]
+  },
+  {
+   "id": "power",
+   "ka": "კვება",
+   "en": "Power",
+   "order": 9,
+   "icon": "🔋",
+   "visible_on_site": true,
+   "leaves": [
+    {
+     "id": "chargers",
+     "ka": "დამტენები",
+     "en": "Chargers"
+    },
+    {
+     "id": "power_banks",
+     "ka": "პაუერ ბანკები",
+     "en": "Power banks"
+    },
+    {
+     "id": "laptop_adapters",
+     "ka": "ლეპტოპის დამტენები",
+     "en": "Laptop power adapters"
+    },
+    {
+     "id": "batteries",
+     "ka": "ელემენტები",
+     "en": "Batteries"
+    },
+    {
+     "id": "ups",
+     "ka": "UPS",
+     "en": "UPS"
+    },
+    {
+     "id": "ups_batteries",
+     "ka": "UPS აკუმულატორები",
+     "en": "UPS batteries and cabinets"
+    },
+    {
+     "id": "surge_protectors",
+     "ka": "დამაგრძელებლები და ფილტრები",
+     "en": "Surge protectors"
+    }
+   ]
+  },
+  {
+   "id": "laptop_mobile_acc",
+   "ka": "ლეპტოპის და მობილურის აქსესუარები",
+   "en": "Laptop and mobile accessories",
+   "order": 10,
+   "icon": "🎒",
+   "visible_on_site": true,
+   "leaves": [
+    {
+     "id": "laptop_bags",
+     "ka": "ლეპტოპის ჩანთები",
+     "en": "Laptop bags"
+    },
+    {
+     "id": "backpacks",
+     "ka": "ზურგჩანთები",
+     "en": "Backpacks"
+    },
+    {
+     "id": "sleeves",
+     "ka": "ქეისები და ჩასადებები",
+     "en": "Sleeves and cases"
+    },
+    {
+     "id": "laptop_stands",
+     "ka": "ლეპტოპის სადგამები",
+     "en": "Laptop stands"
+    },
+    {
+     "id": "laptop_coolers",
+     "ka": "ლეპტოპის ქულერები",
+     "en": "Laptop coolers"
+    },
+    {
+     "id": "laptop_parts",
+     "ka": "ლეპტოპის ნაწილები",
+     "en": "Laptop parts (screens, batteries)"
+    },
+    {
+     "id": "laptop_locks",
+     "ka": "ლეპტოპის საკეტები",
+     "en": "Laptop locks"
+    },
+    {
+     "id": "car_holders",
+     "ka": "მანქანის დამჭერები",
+     "en": "Car holders"
+    },
+    {
+     "id": "phone_accessories",
+     "ka": "მობილურის აქსესუარები",
+     "en": "Smartphone accessories"
+    }
+   ]
+  },
+  {
+   "id": "printing",
+   "ka": "ბეჭდვა",
+   "en": "Printing",
+   "order": 11,
+   "icon": "🖨️",
+   "visible_on_site": true,
+   "leaves": [
+    {
+     "id": "printers",
+     "ka": "პრინტერები",
+     "en": "Printers"
+    },
+    {
+     "id": "mfp",
+     "ka": "მრავალფუნქციური პრინტერები",
+     "en": "Multifunction printers"
+    },
+    {
+     "id": "cartridges",
+     "ka": "კარტრიჯები და ტონერები",
+     "en": "Cartridges and toner"
+    }
+   ]
+  },
+  {
+   "id": "projectors",
+   "ka": "პროექტორები",
+   "en": "Projectors",
+   "order": 12,
+   "icon": "📽️",
+   "visible_on_site": true,
+   "leaves": [
+    {
+     "id": "projectors",
+     "ka": "პროექტორები",
+     "en": "Projectors"
+    },
+    {
+     "id": "projector_screens",
+     "ka": "პროექტორის ეკრანები",
+     "en": "Projector screens"
+    },
+    {
+     "id": "projector_mounts",
+     "ka": "პროექტორის საკიდები",
+     "en": "Projector mounts"
+    }
+   ]
+  },
+  {
+   "id": "furniture",
+   "ka": "ავეჯი",
+   "en": "Furniture",
+   "order": 13,
+   "icon": "🪑",
+   "visible_on_site": true,
+   "leaves": [
+    {
+     "id": "chairs",
+     "ka": "სკამები",
+     "en": "Chairs"
+    },
+    {
+     "id": "desks",
+     "ka": "მაგიდები",
+     "en": "Desks"
+    },
+    {
+     "id": "furniture_accessories",
+     "ka": "ავეჯის აქსესუარები",
+     "en": "Furniture accessories"
+    }
+   ]
+  },
+  {
+   "id": "tools_care",
+   "ka": "ხელსაწყოები და მოვლა",
+   "en": "Tools and care",
+   "order": 14,
+   "icon": "🧹",
+   "visible_on_site": true,
+   "leaves": [
+    {
+     "id": "cleaning",
+     "ka": "საწმენდი საშუალებები",
+     "en": "Cleaning"
+    },
+    {
+     "id": "tools",
+     "ka": "ხელსაწყოები",
+     "en": "Tools"
+    },
+    {
+     "id": "testers",
+     "ka": "ტესტერები",
+     "en": "Testers"
+    }
+   ]
+  },
+  {
+   "id": "software",
+   "ka": "პროგრამული უზრუნველყოფა",
+   "en": "Software",
+   "order": 15,
+   "icon": "📀",
+   "visible_on_site": true,
+   "leaves": [
+    {
+     "id": "os_office",
+     "ka": "ოპერაციული სისტემები და ოფისი",
+     "en": "Operating systems and office"
+    },
+    {
+     "id": "security_software",
+     "ka": "ანტივირუსები",
+     "en": "Antivirus and security"
+    },
+    {
+     "id": "other_software",
+     "ka": "სხვა პროგრამები",
+     "en": "Other software"
+    }
+   ]
+  },
+  {
+   "id": "tv_video",
+   "ka": "ტელევიზორები",
+   "en": "TV and video",
+   "order": 16,
+   "icon": "📺",
+   "visible_on_site": false,
+   "leaves": [
+    {
+     "id": "tvs",
+     "ka": "ტელევიზორები",
+     "en": "TVs"
+    },
+    {
+     "id": "tv_mounts",
+     "ka": "ტელევიზორის საკიდები",
+     "en": "TV wall brackets"
+    },
+    {
+     "id": "tv_parts",
+     "ka": "ტელევიზორის ნაწილები",
+     "en": "TV parts"
+    }
+   ]
+  },
+  {
+   "id": "phones",
+   "ka": "ტელეფონები",
+   "en": "Phones and wearables",
+   "order": 17,
+   "icon": "📱",
+   "visible_on_site": false,
+   "leaves": [
+    {
+     "id": "smartphones",
+     "ka": "სმარტფონები",
+     "en": "Smartphones"
+    },
+    {
+     "id": "phone_chargers",
+     "ka": "ტელეფონის დამტენები და კაბელები",
+     "en": "Phone chargers and cables"
+    },
+    {
+     "id": "screen_protectors",
+     "ka": "დამცავი მინები",
+     "en": "Screen protectors"
+    },
+    {
+     "id": "wearables",
+     "ka": "სმარტ საათები",
+     "en": "Smart watches and fitness trackers"
+    }
+   ]
+  },
+  {
+   "id": "smart_security",
+   "ka": "ჭკვიანი სახლი და დაცვა",
+   "en": "Smart home and security",
+   "order": 18,
+   "icon": "📹",
+   "visible_on_site": false,
+   "leaves": [
+    {
+     "id": "ip_cameras",
+     "ka": "IP კამერები",
+     "en": "IP cameras"
+    },
+    {
+     "id": "nvr",
+     "ka": "ვიდეო ჩამწერები (NVR)",
+     "en": "NVRs"
+    },
+    {
+     "id": "smart_home",
+     "ka": "ჭკვიანი სახლი",
+     "en": "Smart home devices"
+    },
+    {
+     "id": "car_cameras",
+     "ka": "ავტომობილის კამერები",
+     "en": "Car cameras"
+    }
+   ]
+  },
+  {
+   "id": "photo_gaming",
+   "ka": "ფოტო და გეიმინგი",
+   "en": "Photo and gaming",
+   "order": 19,
+   "icon": "📷",
+   "visible_on_site": false,
+   "leaves": [
+    {
+     "id": "cameras",
+     "ka": "ფოტოაპარატები და ობიექტივები",
+     "en": "Digital cameras and lenses"
+    },
+    {
+     "id": "consoles",
+     "ka": "სათამაშო კონსოლები",
+     "en": "Game consoles and accessories"
+    }
+   ]
+  },
+  {
+   "id": "office",
+   "ka": "საოფისე",
+   "en": "Office supplies",
+   "order": 20,
+   "icon": "📎",
+   "visible_on_site": false,
+   "leaves": [
+    {
+     "id": "paper",
+     "ka": "ქაღალდი",
+     "en": "Paper"
+    },
+    {
+     "id": "scanners",
+     "ka": "სკანერები",
+     "en": "Scanners"
+    },
+    {
+     "id": "barcode",
+     "ka": "ბარკოდის სკანერები და ტერმინალები",
+     "en": "Barcode scanners and terminals"
+    },
+    {
+     "id": "stationery",
+     "ka": "საკანცელარიო და დისკები",
+     "en": "Stationery and blank discs"
+    },
+    {
+     "id": "copiers",
+     "ka": "ასლგადამღებები",
+     "en": "Copiers"
+    }
+   ]
+  },
+  {
+   "id": "large_appliances",
+   "ka": "მსხვილი ტექნიკა",
+   "en": "Large appliances",
+   "order": 21,
+   "icon": "🧺",
+   "visible_on_site": false,
+   "leaves": [
+    {
+     "id": "washers",
+     "ka": "სარეცხი და საშრობი მანქანები",
+     "en": "Washing machines and dryers"
+    },
+    {
+     "id": "refrigerators",
+     "ka": "მაცივრები",
+     "en": "Refrigerators"
+    },
+    {
+     "id": "dishwashers",
+     "ka": "ჭურჭლის სარეცხი მანქანები",
+     "en": "Dishwashers"
+    },
+    {
+     "id": "cooking",
+     "ka": "ქურები, ღუმელები და ზედაპირები",
+     "en": "Cookers, ovens and hobs"
+    },
+    {
+     "id": "hoods",
+     "ka": "გამწოვები",
+     "en": "Hoods"
+    },
+    {
+     "id": "air_conditioning",
+     "ka": "კონდიციონერები",
+     "en": "Air conditioning"
+    },
+    {
+     "id": "heaters",
+     "ka": "გამათბობლები",
+     "en": "Heaters"
+    }
+   ]
+  },
+  {
+   "id": "small_appliances",
+   "ka": "წვრილი ტექნიკა",
+   "en": "Small appliances",
+   "order": 22,
+   "icon": "☕",
+   "visible_on_site": false,
+   "leaves": [
+    {
+     "id": "kitchen_small",
+     "ka": "სამზარეულოს ტექნიკა",
+     "en": "Kitchen appliances"
+    },
+    {
+     "id": "vacuums",
+     "ka": "მტვერსასრუტები",
+     "en": "Vacuum cleaners"
+    },
+    {
+     "id": "irons",
+     "ka": "უთოები",
+     "en": "Irons"
+    },
+    {
+     "id": "other_small",
+     "ka": "სხვა წვრილი ტექნიკა",
+     "en": "Other small appliances"
+    }
+   ]
+  },
+  {
+   "id": "personal_care",
+   "ka": "პირადი მოვლა",
+   "en": "Personal care",
+   "order": 23,
+   "icon": "💇",
+   "visible_on_site": false,
+   "leaves": [
+    {
+     "id": "hair_care",
+     "ka": "თმის მოვლა",
+     "en": "Hair care"
+    },
+    {
+     "id": "shavers",
+     "ka": "საპარსები და ტრიმერები",
+     "en": "Shavers and trimmers"
+    },
+    {
+     "id": "scales",
+     "ka": "სასწორები",
+     "en": "Scales"
+    }
+   ]
+  },
+  {
+   "id": "internal",
+   "ka": "განსახილველი",
+   "en": "Internal",
+   "order": 24,
+   "icon": "❓",
+   "visible_on_site": false,
+   "leaves": [
+    {
+     "id": "needs_review",
+     "ka": "განსახილველი",
+     "en": "Needs review"
+    }
+   ]
+  }
+ ],
+ "generic_categories": [
+  "yversy",
+  "სხვა",
+  "other",
+  "აქსესუარები",
+  "accessories",
+  "accessories / it",
+  ""
+ ],
+ "weak_categories": {
+  "gitec": [
+   "cooling",
+   "processors",
+   "video cards",
+   "motherboards",
+   "storage",
+   "psu",
+   "ram",
+   "cases",
+   "other"
+  ],
+  "alta": [
+   "cooling",
+   "processors",
+   "video cards",
+   "motherboards",
+   "storage",
+   "psu",
+   "ram",
+   "cases",
+   "მონიტორები",
+   "ლეპტოპები",
+   "კლავიატურები",
+   "მაუსები",
+   "ყურსასმენები",
+   "პრინტერები",
+   "other"
+  ]
+ },
+ "aliases": {
+  "processors": "cpu",
+  "cpu": "cpu",
+  "პროცესორები": "cpu",
+  "motherboard": "motherboards",
+  "motherboards": "motherboards",
+  "დედა დაფები": "motherboards",
+  "video cards": "gpu",
+  "vga": "gpu",
+  "graphic card": "gpu",
+  "ვიდეო ბარათები": "gpu",
+  "ram": "ram",
+  "ოპერატიული": "ram",
+  "memory heatsink": "case_accessories",
+  "storage": [
+   "pc_internal_cables",
+   "external_drives",
+   "flash_drives",
+   "memory_cards",
+   "hdd",
+   "ssd"
+  ],
+  "მყარი დისკები": [
+   "adapters",
+   "ssd",
+   "hdd",
+   "external_drives"
+  ],
+  "ssd": [
+   "ssd",
+   "external_drives"
+  ],
+  "hdd": "hdd",
+  "external ssd": "external_drives",
+  "flash drive": "flash_drives",
+  "flash memory": "flash_drives",
+  "sd card": "memory_cards",
+  "micro sd": "memory_cards",
+  "flash card": "memory_cards",
+  "psu": "psu",
+  "კვების ბლოკები": "psu",
+  "cases": [
+   "cases",
+   "sleeves",
+   "external_drives"
+  ],
+  "computer case": "cases",
+  "ქეისები": [
+   "backpacks",
+   "sleeves",
+   "laptop_bags",
+   "cases"
+  ],
+  "cooler": [
+   "laptop_coolers",
+   "liquid_coolers",
+   "case_fans",
+   "cpu_air_coolers"
+  ],
+  "cooling": [
+   "laptop_coolers",
+   "case_accessories",
+   "pc_internal_cables",
+   "liquid_coolers",
+   "case_fans",
+   "thermal_paste",
+   "cpu_air_coolers"
+  ],
+  "ქულერები": [
+   "laptop_coolers",
+   "monitor_mounts",
+   "case_accessories",
+   "pc_internal_cables",
+   "liquid_coolers",
+   "case_fans",
+   "thermal_paste",
+   "cpu_air_coolers"
+  ],
+  "liquid cooler": "liquid_coolers",
+  "case fan": "case_fans",
+  "case fan hub": "case_accessories",
+  "fan controller": "case_accessories",
+  "control pod": "case_accessories",
+  "notebook cooler": "laptop_coolers",
+  "თერმოპასტა": "thermal_paste",
+  "thermal paste": "thermal_paste",
+  "vga support": "case_accessories",
+  "vga stand": "case_accessories",
+  "socket cover": "case_accessories",
+  "odd": "odd",
+  "opticals": "odd",
+  "pci cards": "pci_cards",
+  "server accessories": "server_parts",
+  "pc შიდა კაბელები": "pc_internal_cables",
+  "pc internal cables": "pc_internal_cables",
+  "ლეპტოპები": [
+   "laptop_locks",
+   "laptop_stands",
+   "laptop_coolers",
+   "laptop_bags",
+   "backpacks",
+   "laptops"
+  ],
+  "laptops": "laptops",
+  "notebook": "laptops",
+  "დესკტოპები": [
+   "aio",
+   "mini_pc",
+   "desktops"
+  ],
+  "desktop pc": [
+   "aio",
+   "mini_pc",
+   "desktops"
+  ],
+  "pc": [
+   "aio",
+   "mini_pc",
+   "desktops"
+  ],
+  "tablets": "tablets",
+  "tab": "tablets",
+  "handheld": "handhelds",
+  "მონიტორები": [
+   "smart_home",
+   "monitor_mounts",
+   "tv_mounts",
+   "tvs",
+   "monitors"
+  ],
+  "tv/monitor": [
+   "tvs",
+   "monitors"
+  ],
+  "monitors": "monitors",
+  "მონიტორის აქსესუარები": [
+   "monitor_mounts",
+   "tv_mounts",
+   "monitor_accessories"
+  ],
+  "მაუსები": [
+   "mouse_pads",
+   "mice"
+  ],
+  "კლავიატურები": [
+   "kb_mouse_combos",
+   "keyboards"
+  ],
+  "მაუსპედი": "mouse_pads",
+  "wrist rest": "wrist_rests",
+  "web cameras": "webcams",
+  "web camera": "webcams",
+  "joystick": "gamepads",
+  "gamepad": "gamepads",
+  "presenter et al": "presenters",
+  "ყურსასმენები": [
+   "speakers",
+   "microphones",
+   "headphones"
+  ],
+  "მიკროფონები": "microphones",
+  "microphones": "microphones",
+  "microphone": "microphones",
+  "speakers": "speakers",
+  "party mini": "speakers",
+  "turntable vinyl": "speakers",
+  "card readers": "card_readers",
+  "hdmi cable & adapter": "video_cables",
+  "displayport cable & adapter": "video_cables",
+  "dvi cable & adapter": "video_cables",
+  "hdmi cable": "video_cables",
+  "usb cable": "usb_cables",
+  "type-c cables & adapters": [
+   "usb_hubs",
+   "adapters",
+   "usb_cables"
+  ],
+  "cable": [
+   "video_cables",
+   "network_cables",
+   "audio_cables",
+   "power_cords",
+   "lightning_cables",
+   "usb_cables"
+  ],
+  "charging cable": "phone_chargers",
+  "lightning": "lightning_cables",
+  "network cables": "network_cables",
+  "patch cord": "network_cables",
+  "audio cable & adapter": "audio_cables",
+  "aux cable": "audio_cables",
+  "power cords": "power_cords",
+  "power cable": "power_cords",
+  "adapter": [
+   "docking_stations",
+   "usb_hubs",
+   "laptop_adapters",
+   "chargers",
+   "network_adapters",
+   "video_cables",
+   "audio_cables",
+   "adapters"
+  ],
+  "adapters": [
+   "laptop_adapters",
+   "network_adapters",
+   "video_cables",
+   "adapters"
+  ],
+  "conector": "adapters",
+  "splitter & switches": "splitters",
+  "cable ties": "cable_management",
+  "cable holder + hub": "cable_management",
+  "hub": [
+   "smart_home",
+   "docking_stations",
+   "usb_hubs"
+  ],
+  "usb hub & docking station": [
+   "docking_stations",
+   "usb_hubs"
+  ],
+  "docking station": "docking_stations",
+  "wi-fi adapter": "network_adapters",
+  "usb lan & wifi adapter": "network_adapters",
+  "routers": "routers",
+  "router": "routers",
+  "switch": "network_switches",
+  "charger": [
+   "laptop_adapters",
+   "chargers"
+  ],
+  "usb power supplies": "chargers",
+  "elements/chargers": [
+   "batteries",
+   "chargers"
+  ],
+  "wall charger": "chargers",
+  "car charger": "chargers",
+  "wireless charger": "chargers",
+  "power bank": "power_banks",
+  "power banks": "power_banks",
+  "power adapter": "laptop_adapters",
+  "ups": "ups",
+  "ups batteries": "ups_batteries",
+  "ups batteries cabinet": "ups_batteries",
+  "surge protector": "surge_protectors",
+  "notebook bag": [
+   "backpacks",
+   "sleeves",
+   "laptop_bags"
+  ],
+  "travel bag": "laptop_bags",
+  "carrying case": "laptop_bags",
+  "notebook backpack": "backpacks",
+  "travel backpack": "backpacks",
+  "protective sleeve": "sleeves",
+  "sleeve": "sleeves",
+  "notebook stand": "laptop_stands",
+  "car holder": "car_holders",
+  "smartphone accessories": "phone_accessories",
+  "accessories / mobile": "phone_accessories",
+  "nb accesories": [
+   "laptop_stands",
+   "laptop_coolers",
+   "laptop_bags",
+   "sleeves"
+  ],
+  "selfie stick": "phone_accessories",
+  "fm transmitter": "phone_accessories",
+  "accessories / tab": "phone_accessories",
+  "პრინტერები": [
+   "mfp",
+   "printers"
+  ],
+  "printer": "printers",
+  "multifunction printer": "mfp",
+  "printers & multifunction devices": [
+   "mfp",
+   "printers"
+  ],
+  "cartridges": "cartridges",
+  "cartridge": "cartridges",
+  "toner": "cartridges",
+  "scanner": "scanners",
+  "copier": "copiers",
+  "paper": "paper",
+  "projector": "projectors",
+  "projectors": "projectors",
+  "projector screens": "projector_screens",
+  "projector screen": "projector_screens",
+  "projector hangers": "projector_mounts",
+  "სკამები/მაგიდები": [
+   "furniture_accessories",
+   "desks",
+   "chairs"
+  ],
+  "pillow": "furniture_accessories",
+  "set of wheels": "furniture_accessories",
+  "cleaning unit": "cleaning",
+  "cleaning": "cleaning",
+  "tool": "tools",
+  "testers": "testers",
+  "tv": "tvs",
+  "wall bracket": "tv_mounts",
+  "replacement parts - tv": "tv_parts",
+  "smartphone": "smartphones",
+  "screen protector / glass": "screen_protectors",
+  "smart watch": "wearables",
+  "fitness tracker": "wearables",
+  "accessories / smart watch": "wearables",
+  "camera / smart home": "ip_cameras",
+  "control / smart home": "smart_home",
+  "lighting / smart home": "smart_home",
+  "sensor / smart home": "smart_home",
+  "plug / smart home": "smart_home",
+  "car camera": "car_cameras",
+  "digital camera": "cameras",
+  "lens": "cameras",
+  "game console": "consoles",
+  "accessories / game console": "consoles",
+  "washing machine": "washers",
+  "dryer": "washers",
+  "refrigerator": "refrigerators",
+  "built-in refrigerator": "refrigerators",
+  "dishwasher": "dishwashers",
+  "built-in dishwasher": "dishwashers",
+  "gas cooker": "cooking",
+  "built-in oven": "cooking",
+  "built-in hob": "cooking",
+  "el-hob": "cooking",
+  "built-in hood": "hoods",
+  "air conditioning": "air_conditioning",
+  "gas heater": "heaters",
+  "heater": "heaters",
+  "blender": "kitchen_small",
+  "coffee maker": "kitchen_small",
+  "mixer": "kitchen_small",
+  "air fryer": "kitchen_small",
+  "kettle": "kitchen_small",
+  "juicer": "kitchen_small",
+  "microwave": "kitchen_small",
+  "built-in microwave": "kitchen_small",
+  "kitchen machine": "kitchen_small",
+  "toaster": "kitchen_small",
+  "coffee press": "kitchen_small",
+  "meat machine": "kitchen_small",
+  "grill": "kitchen_small",
+  "chopper": "kitchen_small",
+  "sandwich maker": "kitchen_small",
+  "milk frother": "kitchen_small",
+  "multi boiler": "kitchen_small",
+  "coffee grinder": "kitchen_small",
+  "fruit dryer": "kitchen_small",
+  "vacuum sealer": "kitchen_small",
+  "scale / kitchen": "scales",
+  "vacuum cleaner": "vacuums",
+  "accessories / vacuum cleaner": "vacuums",
+  "iron": "irons",
+  "accessories / sda": "other_small",
+  "balance scooter": "other_small",
+  "hair trimmer": "shavers",
+  "shaver": "shavers",
+  "epilator": "shavers",
+  "electric brush": "other_small",
+  "hair straightener": "hair_care",
+  "hair dryer": "hair_care",
+  "hair styler": "hair_care",
+  "scale / personal care": "scales",
+  "mobile accessory other": "phone_accessories",
+  "mobile phone case": "phone_accessories",
+  "mouse": [
+   "mouse_pads",
+   "mice"
+  ],
+  "monitor": [
+   "monitor_mounts",
+   "monitors"
+  ],
+  "automatic coffee maker": "kitchen_small",
+  "espresso coffee maker": "kitchen_small",
+  "hand blender": "kitchen_small",
+  "freezer": "refrigerators",
+  "mobile and smartphones": "smartphones",
+  "notebook bags": [
+   "backpacks",
+   "sleeves",
+   "laptop_bags"
+  ],
+  "keyboard": [
+   "kb_mouse_combos",
+   "keyboards"
+  ],
+  "hair straighter": "hair_care",
+  "miditower": "cases",
+  "case": [
+   "cases"
+  ],
+  "power supply": "psu",
+  "wireless headphone": [
+   "speakers",
+   "headphones"
+  ],
+  "headphone": [
+   "speakers",
+   "headphones"
+  ],
+  "android": "phone_chargers",
+  "wall brakets": "tv_mounts",
+  "tv accessories": "tv_mounts",
+  "digital camera accessories": "cameras",
+  "usb flash drive": "flash_drives",
+  "mobile screen protector": "screen_protectors"
+ },
+ "name_rules": [
+  {
+   "leaf": "pc_internal_cables",
+   "any": [
+    "gpu (კაბელი|cable)",
+    "pw-pci",
+    "psu (სადენის|კაბელის) დამაგრძელებელი",
+    "psu.{0,20}extension",
+    "\\b(24|8|6\\+2) ?pin\\b",
+    "molex"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "ups",
+   "any": [
+    "\\b\\d{3,4}\\s?va\\b",
+    "inverter.{0,40}\\d+\\s?va\\b",
+    "\\d+\\s?va\\b.{0,40}inverter"
+   ],
+   "not": [
+    "cable",
+    "cord"
+   ]
+  },
+  {
+   "leaf": "batteries",
+   "any": [
+    "duracell",
+    "\\b(\\d+x)?aaa?\\b",
+    "\\b(lr03|lr6|6lr61|cr20\\d\\d|cr16\\d\\d|li ?20\\d\\d)\\b"
+   ],
+   "not": [
+    "lock",
+    "camera",
+    "doorbell",
+    "viewer",
+    "scanner",
+    "mouse",
+    "keyboard",
+    "presentation"
+   ]
+  },
+  {
+   "leaf": "nvr",
+   "any": [
+    "\\bnvr\\d*"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "ip_cameras",
+   "any": [
+    "\\bdhi?-[a-z]"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "smart_home",
+   "any": [
+    "tapo [tdsh]\\d{3}"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "vacuums",
+   "any": [
+    "robot vacuum"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "laptop_parts",
+   "any": [
+    "ნოუთბუქის ეკრანი",
+    "(laptop|notebook) (screen|battery|keyboard|display)"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "stationery",
+   "any": [
+    "ფაილი a4",
+    "სკოჩი",
+    "კონვერტი",
+    "\\bcd-?r\\b",
+    "\\bdvd-?r\\b"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "speakers",
+   "any": [
+    "portable speaker",
+    "\\bspeakers?\\b"
+   ],
+   "not": [
+    "built-?in speaker",
+    "headset",
+    "monitor",
+    "projector",
+    "cable",
+    "/mic/",
+    "switch"
+   ]
+  },
+  {
+   "leaf": "headphones",
+   "any": [
+    "\\b(kraken|blackshark|hammerhead|barracuda x)\\b"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "mice",
+   "any": [
+    "razer.{0,25}\\b(deathadder|viper|basilisk|atheris|cobra|orochi|naga)\\b"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "keyboards",
+   "any": [
+    "\\b(blackwidow|huntsman|ornata)\\b"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "presenters",
+   "any": [
+    "presentation"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "case_accessories",
+   "any": [
+    "mounting kit",
+    "fan control"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "surge_protectors",
+   "any": [
+    "\\bpdu\\b",
+    "power distribution"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "pc_internal_cables",
+   "any": [
+    "sata spl"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "pci_cards",
+   "any": [
+    "pci express"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "network_cables",
+   "any": [
+    "jumper"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "routers",
+   "any": [
+    "\\bgpon\\b",
+    "\\bonu\\b",
+    "mobile wi-?fi"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "network_adapters",
+   "any": [
+    "powerline"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "network_accessories",
+   "any": [
+    "8p8c",
+    "antenna"
+   ],
+   "not": [
+    "router",
+    "adapter"
+   ]
+  },
+  {
+   "leaf": "wireless_bridges",
+   "any": [
+    "\\bcpe\\d{3}",
+    "outdoor cpe"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "cable_management",
+   "any": [
+    "wall plate",
+    "protection tube"
+   ],
+   "not": [
+    "access point",
+    "\\beap\\d"
+   ]
+  },
+  {
+   "leaf": "splitters",
+   "any": [
+    "hdmi (transmitter|extender)"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "ip_phones",
+   "any": [
+    "ip (tele)?phone"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "odd",
+   "any": [
+    "\\bdvd\\b",
+    "cd/dvd",
+    "blu-?ray",
+    "optical drive"
+   ],
+   "not": [
+    "\\bdvd-?r\\b(?!w)"
+   ]
+  },
+  {
+   "leaf": "wireless_bridges",
+   "any": [
+    "access point",
+    "\\beap\\d{3}"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "cable_management",
+   "any": [
+    "cable (manager|clips?|tie|organizer|management|holder|sleeve)",
+    "velcro"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "aio",
+   "any": [
+    "\\baio pc\\b",
+    "all[- ]in[- ]one pc",
+    "\\baio\\b.*\\b(core|ryzen)\\b"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "laptops",
+   "any": [
+    "\\bnotebook\\b.*\\b(core|ryzen|\\d+gb)\\b",
+    "\\blaptop\\b.*\\b(core|ryzen|\\d+gb)\\b"
+   ],
+   "not": [
+    "bag",
+    "backpack",
+    "sleeve",
+    "stand",
+    "cooler",
+    "adapter",
+    "charger",
+    "lock"
+   ]
+  },
+  {
+   "leaf": "smart_home",
+   "any": [
+    "smart (socket|outlet|plug|bulb|lock|switch|sensor|home|light|curtain|valve|relay)",
+    "როზეტ",
+    "zigbee",
+    "\\bmoes\\b",
+    "energy monitor",
+    "wall (outlet|socket)",
+    "ჭკვიან"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "monitor_mounts",
+   "any": [
+    "monit[eo]r.{0,40}(stand|arm|mount|bracket|holder)",
+    "moniter"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "tv_mounts",
+   "any": [
+    "tv (wall )?(mount|bracket)",
+    "ტელევიზორის საკიდ"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "laptop_coolers",
+   "any": [
+    "(notebook|laptop).{0,15}cool",
+    "cooling (pad|stand)",
+    "ნოუთბუქის ქულერ"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "laptop_locks",
+   "any": [
+    "ნოუთბუქის ჩამკეტ",
+    "(notebook|cable|number|key) lock"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "liquid_coolers",
+   "any": [
+    "\\blcs\\b",
+    "ryujin",
+    "reserator",
+    "\\b(240|280|360|420)\\s*$"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "cpu_air_coolers",
+   "any": [
+    "cpu cooling",
+    "gammaxx",
+    "\\bcnps"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "pc_internal_cables",
+   "any": [
+    "fan splitter",
+    "sata extension",
+    "splitter cable"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "case_accessories",
+   "any": [
+    "fan[- ]hub",
+    "ჰაბი.*fan",
+    "დამჭერი ჩარჩო",
+    "contact frame",
+    "\\basf\\b"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "usb_hubs",
+   "any": [
+    "\\bhub\\b",
+    "ჰაბი"
+   ],
+   "not": [
+    "fan",
+    "argb",
+    "rgb hub",
+    "smart hub",
+    "zigbee"
+   ]
+  },
+  {
+   "leaf": "docking_stations",
+   "any": [
+    "docking",
+    "დოქ სადგური",
+    "\\d{1,2}-in-1 multi-?port"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "laptops",
+   "any": [
+    "\\b1[1-8](\\.\\d)?\\s?(\\\"|''|”|inch)\\s?.{0,40}\\b(core|i[3579]-|ryzen|ultra|c[357]-|celeron|n\\d{3}\\b).{0,60}\\b\\d+\\s?gb"
+   ],
+   "not": [
+    "bag",
+    "backpack",
+    "sleeve",
+    "stand",
+    "cooler",
+    "adapter",
+    "charger",
+    "monitor",
+    "aio",
+    "all-in-one"
+   ]
+  },
+  {
+   "leaf": "ssd",
+   "any": [
+    "\\ba400\\b",
+    "\\bsata\\b.{0,25}\\b(120|128|240|256|480|500|512|960|1000)\\s?gb\\b"
+   ],
+   "not": [
+    "adapter",
+    "enclosure",
+    "ყუთი",
+    "case"
+   ]
+  },
+  {
+   "leaf": "mfp",
+   "any": [
+    "\\bwc ?\\d{4}",
+    "workcentre",
+    "altalink",
+    "versalink.*\\bmfp\\b",
+    "\\bmfp\\b"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "audio_cables",
+   "any": [
+    "3\\.5\\s?mm.{0,15}(to|>) ?(type-?c|usb-?c)",
+    "(type-?c|usb-?c).{0,15}(to|>) ?3\\.5\\s?mm"
+   ],
+   "not": [
+    "headset",
+    "headphone"
+   ]
+  },
+  {
+   "leaf": "os_office",
+   "any": [
+    "office 365"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "motherboards",
+   "any": [
+    "^\\s*[abhxz][3-9]\\d0m?(-[a-z0-9]+)+\\b"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "laptop_adapters",
+   "any": [
+    "\\b19(\\.5)?v\\d?",
+    "\\b20v\\s?\\d+(\\.\\d+)?\\s?a\\b.*\\b\\d{2,3}w\\b"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "video_cables",
+   "any": [
+    "\\bto (hdmi|displayport|dp|vga|dvi)\\b"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "flash_drives",
+   "any": [
+    "\\b\\d+\\s?gb\\b.{0,10}usb ?(2|3)\\.\\d",
+    "usb ?(2|3)\\.\\d.{0,10}\\b\\d+\\s?gb\\b"
+   ],
+   "not": [
+    "ssd",
+    "hub",
+    "card"
+   ]
+  },
+  {
+   "leaf": "os_office",
+   "any": [
+    "microsoft (office|365|windows|visio|project)",
+    "\\bwindows 1[01]\\b",
+    "office (home|pro|standard) 20\\d\\d"
+   ],
+   "not": [
+    "\\bcore\\b",
+    "ryzen",
+    "\\d+gb/",
+    "\\bfhd\\b",
+    "celeron",
+    "without charger"
+   ]
+  },
+  {
+   "leaf": "security_software",
+   "any": [
+    "kaspersky",
+    "eset",
+    "bitdefender",
+    "norton",
+    "antivirus",
+    "internet security"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "other_software",
+   "any": [
+    "\\blicen[cs]e\\b",
+    "subscription",
+    "\\besd\\b",
+    "adobe"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "barcode",
+   "any": [
+    "barcode",
+    "ბარკოდ",
+    "\\bpda\\b"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "nas",
+   "any": [
+    "\\bnas\\b",
+    "\\d-bay"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "racks",
+   "any": [
+    "\\brack\\b(?!mount)",
+    "\\b\\d{1,2}u\\b.*(cabinet|rack)",
+    "server cabinet"
+   ],
+   "not": [
+    "rackmount"
+   ]
+  },
+  {
+   "leaf": "cartridges",
+   "any": [
+    "toner",
+    "cartridge",
+    "(?<!-)\\bink\\b",
+    "ink bottle",
+    "\\bdrum\\b",
+    "ჩიპი",
+    "კარტრიჯ",
+    "ტონერ"
+   ],
+   "not": [
+    "printer\\b(?!.*cartridge)",
+    "vigi"
+   ]
+  },
+  {
+   "leaf": "screen_protectors",
+   "any": [
+    "screen protector",
+    "(phone|iphone|galaxy|screen).{0,30}tempered glass",
+    "დამცავი მინა"
+   ],
+   "not": [
+    "case",
+    "tower"
+   ]
+  },
+  {
+   "leaf": "laptop_coolers",
+   "any": [
+    "(notebook|laptop)\\s*cool",
+    "cooling pad"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "laptop_stands",
+   "any": [
+    "(notebook|laptop)\\s*stand",
+    "laptop holder"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "backpacks",
+   "any": [
+    "backpack",
+    "ზურგჩანთა"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "sleeves",
+   "any": [
+    "\\bsleeve",
+    "laptop case",
+    "notebook case",
+    "tablet case",
+    "phone case",
+    "\\bcover\\b(?!.*socket)"
+   ],
+   "not": [
+    "socket cover"
+   ]
+  },
+  {
+   "leaf": "laptop_locks",
+   "any": [
+    "\\block\\b",
+    "kensington"
+   ],
+   "not": [
+    "smart lock",
+    "caps ?lock"
+   ]
+  },
+  {
+   "leaf": "laptop_bags",
+   "any": [
+    "\\bbag\\b(?!s? ?\\()",
+    "briefcase",
+    "messenger",
+    "ჩანთა",
+    "carrying case"
+   ],
+   "not": [
+    "projector,",
+    "projector\\b(?!.*\\bbag\\b)",
+    "pcs/bag",
+    "/bag\\b",
+    "\\d+\\s?pcs\\)?$",
+    "dust bag",
+    "vacuum"
+   ]
+  },
+  {
+   "leaf": "external_drives",
+   "any": [
+    "ssd case",
+    "hdd case",
+    "enclosure",
+    "hdd box",
+    "external.{0,25}(ssd|hdd|hard|drive|disk|storage)",
+    "portable ssd",
+    "portable hdd",
+    "\\bt7\\b",
+    "\\bt9\\b"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "laptop_adapters",
+   "any": [
+    "(laptop|notebook|for acer|for hp|for lenovo|for asus|for dell|for apple|macbook).{0,40}(adapter|charger|power)",
+    "\\b19(\\.5)?v\\b",
+    "\\b20v\\b.*\\b\\d+(\\.\\d+)?a\\b",
+    "ac adapter"
+   ],
+   "not": [
+    "power bank"
+   ]
+  },
+  {
+   "leaf": "projector_screens",
+   "any": [
+    "projector screen",
+    "projection screen",
+    "ეკრანი პროექტორ"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "projector_mounts",
+   "any": [
+    "projector (ceiling|mount|hanger|bracket)"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "projectors",
+   "any": [
+    "projector",
+    "projection system",
+    "პროექტორ"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "tv_mounts",
+   "any": [
+    "tv (wall )?(mount|bracket)",
+    "wall bracket",
+    "tv stand"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "monitor_mounts",
+   "any": [
+    "monitor (stand|arm|mount|bracket|holder)",
+    "მონიტორის (საკიდი|სადგამი)",
+    "monitor.{0,30}(stand|arm|mount)",
+    "vesa.{0,20}(mount|bracket|arm)",
+    "desk mount"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "monitor_accessories",
+   "any": [
+    "monitor (lamp|light)",
+    "screen ?bar",
+    "monitor hood"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "webcams",
+   "any": [
+    "webcam",
+    "computer camera",
+    "pc camera",
+    "web cam",
+    "web camera",
+    "ვებ ?კამერა",
+    "conference camera"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "car_cameras",
+   "any": [
+    "dash ?cam",
+    "car camera",
+    "car dvr"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "nvr",
+   "any": [
+    "\\bnvr\\b",
+    "\\bdvr\\b",
+    "video recorder"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "ip_cameras",
+   "any": [
+    "ip camera",
+    "\\bipc-",
+    "\\bvigi\\b",
+    "\\btapo c\\d",
+    "security camera",
+    "surveillance",
+    "bullet camera",
+    "dome camera",
+    "\\bezviz\\b"
+   ],
+   "not": [
+    "micro ?sd card\\b(?!.*camera)",
+    "\\bhdd\\b",
+    "skyhawk",
+    "surveillance\\).*hdd"
+   ]
+  },
+  {
+   "leaf": "smart_home",
+   "any": [
+    "smart (plug|bulb|lock|switch|sensor|home)",
+    "\\btapo [lpsh]\\d",
+    "doorbell"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "ups_batteries",
+   "any": [
+    "ups batter",
+    "battery (pack|cabinet|module)",
+    "\\b12v\\s*\\d+(\\.\\d+)?\\s*ah\\b",
+    "\\bvrla\\b"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "ups",
+   "any": [
+    "\\bups\\b",
+    "uninterruptible"
+   ],
+   "not": [
+    "cable",
+    "cord",
+    "batter"
+   ]
+  },
+  {
+   "leaf": "surge_protectors",
+   "any": [
+    "surge",
+    "power strip",
+    "extension (cord|socket|lead)",
+    "დამაგრძელებელი",
+    "\\bsockets?\\b.*\\d\\s*(m|მ)\\b"
+   ],
+   "not": [
+    "socket cover",
+    "\\bam[45]\\b",
+    "lga"
+   ]
+  },
+  {
+   "leaf": "power_banks",
+   "any": [
+    "power ?bank",
+    "პაუერ ?ბანკ"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "batteries",
+   "any": [
+    "alkaline",
+    "\\baa\\b",
+    "\\baaa\\b",
+    "\\bcr2032\\b",
+    "rechargeable batter",
+    "\\bbattery\\b",
+    "ელემენტ"
+   ],
+   "not": [
+    "lock",
+    "camera",
+    "doorbell",
+    "viewer",
+    "scanner",
+    "mouse",
+    "keyboard",
+    "presentation",
+    "laptop",
+    "notebook",
+    "ups"
+   ]
+  },
+  {
+   "leaf": "chargers",
+   "any": [
+    "charger(?!.{0,10}cable)",
+    "charging (pad|stand|station|dock|adapter|head)",
+    "220v to usb",
+    "\\bgan\\b",
+    "usb power supply",
+    "wall adapter",
+    "დამტენ",
+    "\\b\\d+(\\.\\d+)?v\\b.{0,15}\\b\\d+(\\.\\d+)?a\\b.*power supply",
+    "power adapter"
+   ],
+   "not": [
+    "headset",
+    "headphone",
+    "earbud",
+    "molex",
+    "sata"
+   ]
+  },
+  {
+   "leaf": "docking_stations",
+   "any": [
+    "docking",
+    "\\bdock\\b",
+    "dock station"
+   ],
+   "not": [
+    "headset",
+    "headphone",
+    "robot vacuum",
+    "mouse"
+   ]
+  },
+  {
+   "leaf": "usb_hubs",
+   "any": [
+    "\\bhub\\b",
+    "ჰაბ"
+   ],
+   "not": [
+    "fan hub",
+    "argb hub",
+    "rgb hub"
+   ]
+  },
+  {
+   "leaf": "card_readers",
+   "any": [
+    "card reader",
+    "ბარათის წამკითხველ"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "memory_cards",
+   "any": [
+    "micro ?sd",
+    "\\bsd ?card\\b",
+    "\\bsdxc\\b",
+    "\\bsdhc\\b",
+    "memory card",
+    "canvas (go|select|react)",
+    "\\bsdc[sg]\\d",
+    "\\bsdsq"
+   ],
+   "not": [
+    "support",
+    "slot",
+    "camera",
+    "reader",
+    "projector",
+    "dash"
+   ]
+  },
+  {
+   "leaf": "flash_drives",
+   "any": [
+    "flash",
+    "\\bdt[a-z0-9]+/\\d+",
+    "datatraveler",
+    "\\bdt[a-z0-9]+/\\d+gb",
+    "pen ?drive",
+    "usb (2|3)\\.\\d.*\\d+\\s*gb",
+    "\\d+\\s*gb.*usb (2|3)\\.\\d"
+   ],
+   "not": [
+    "ssd",
+    "hub",
+    "cable",
+    "card reader"
+   ]
+  },
+  {
+   "leaf": "ssd",
+   "any": [
+    "\\bssd\\b",
+    "\\bnvme\\b",
+    "\\bm\\.2\\b",
+    "\\bm2 (ssd|nvme|2280|sata)",
+    "solid state"
+   ],
+   "not": [
+    "enclosure",
+    "case",
+    "adapter",
+    "heatsink"
+   ]
+  },
+  {
+   "leaf": "hdd",
+   "any": [
+    "\\bhdd\\b",
+    "hard (drive|disk)",
+    "\\b\\d+\\s*tb\\b.*(sata|7200|5400|rpm)",
+    "\\bwd (blue|red|purple|black)\\b",
+    "barracuda (?!x)",
+    "ironwolf",
+    "skyhawk"
+   ],
+   "not": [
+    "headset",
+    "barracuda x"
+   ]
+  },
+  {
+   "leaf": "kb_mouse_combos",
+   "any": [
+    "combo",
+    "gaming set",
+    "\\b[45] ?in ?1\\b.*set",
+    "\\bkm-\\d",
+    "keyboard (and|&|\\+) mouse",
+    "mouse (and|&|\\+) keyboard",
+    "desktop set",
+    "\\bset\\b.*(keyboard|mouse)",
+    "(keyboard|mouse).*\\bset\\b"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "mouse_pads",
+   "any": [
+    "mouse ?pad",
+    "mousepad",
+    "desk ?(pad|mat)",
+    "gaming pad",
+    "მაუსპედ",
+    "\\bpad\\b.*\\b(xl|xxl|l|m)\\b"
+   ],
+   "not": [
+    "cooling pad",
+    "thermal pad",
+    "gamepad"
+   ]
+  },
+  {
+   "leaf": "wrist_rests",
+   "any": [
+    "wrist rest"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "graphic_tablets",
+   "any": [
+    "pen (device|tablet)",
+    "graphic(s)? tablet",
+    "drawing tablet",
+    "\\bwacom\\b",
+    "easypen"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "gamepads",
+   "any": [
+    "gamepad",
+    "game ?pad",
+    "joystick",
+    "controller",
+    "racing wheel",
+    "steering wheel",
+    "ჯოისტიკ"
+   ],
+   "not": [
+    "fan controller",
+    "rgb controller",
+    "argb controller",
+    "omada",
+    "hardware controller",
+    "hub controller"
+   ]
+  },
+  {
+   "leaf": "presenters",
+   "any": [
+    "presenter",
+    "laser pointer"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "keyboards",
+   "any": [
+    "keyboard",
+    "კლავიატურ",
+    "\\bkeycaps?\\b"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "mice",
+   "any": [
+    "\\bmouse\\b",
+    "\\bmice\\b",
+    "მაუს"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "headphones",
+   "any": [
+    "headset",
+    "\\bevolve\\d?\\b",
+    "headphone",
+    "earphone",
+    "earbud",
+    "\\btws\\b",
+    "\\bbuds\\b",
+    "ყურსასმენ",
+    "barracuda x"
+   ],
+   "not": [
+    "stand",
+    "hanger"
+   ]
+  },
+  {
+   "leaf": "microphones",
+   "any": [
+    "microphon",
+    "\\bmic\\b",
+    "მიკროფონ"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "speakers",
+   "any": [
+    "speaker",
+    "soundbar",
+    "sound bar",
+    "დინამიკ"
+   ],
+   "not": [
+    "monitor",
+    "projector",
+    "cable",
+    "built-?in"
+   ]
+  },
+  {
+   "leaf": "thermal_paste",
+   "any": [
+    "thermal (paste|compound|grease|pad)",
+    "თერმოპასტ"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "liquid_coolers",
+   "any": [
+    "deepcool.{0,30}\\b(lm|ls|lt|le|ld|lq)\\d{3}",
+    "\\b(lm|ls|lt|le|ld|lq)\\d{3}.{0,30}deepcool",
+    "spartacus \\d{3}",
+    "mystique"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "case_fans",
+   "any": [
+    "deepcool.{0,30}\\b(fd|fc|fl|fk|tf|rf)\\d{2}",
+    "\\b(fd|fc|fl|fk|tf|rf)\\d{2}.{0,40}deepcool"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "cpu_air_coolers",
+   "any": [
+    "deepcool.{0,30}\\b(ag|ak|as|ax)\\d{3}",
+    "\\b(ag|ak|as|ax)\\d{3}.{0,40}deepcool"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "cases",
+   "any": [
+    "deepcool.{0,30}\\b(cg|ch|cc|ck|cl|cs)\\d{3}",
+    "\\b(cg|ch|cc|ck|cl|cs)\\d{3}.{0,40}deepcool",
+    "matrexx"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "liquid_coolers",
+   "any": [
+    "liquid",
+    "\\baio\\b.*cool",
+    "water ?cool",
+    "\\b(240|280|360|420)\\s*mm\\b",
+    "\\b(240|280|360|420)\\b.*(argb|rgb|cooler)"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "case_accessories",
+   "any": [
+    "(vga|gpu|graphics card) (support|holder|bracket|stand)",
+    "riser",
+    "fan hub",
+    "argb hub",
+    "fan controller",
+    "rgb controller",
+    "socket cover",
+    "memory heatsink",
+    "anti-sag"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "case_fans",
+   "any": [
+    "case fan",
+    "\\b1[24] ?cm\\b.*\\bfan\\b",
+    "led fan",
+    "\\bfans?\\b.*\\b(120|140|92|80|200)\\s*mm\\b",
+    "\\b(120|140)\\s*mm\\b.*\\bfans?\\b",
+    "\\bfan\\b.*(3 ?in ?1|3-pack|triple|kit)",
+    "ქეისის ქულერ",
+    "\\b(argb|rgb)\\b.*\\bfans?\\b"
+   ],
+   "not": [
+    "cpu",
+    "laptop",
+    "notebook"
+   ]
+  },
+  {
+   "leaf": "cpu_air_coolers",
+   "any": [
+    "cpu cooler",
+    "\\bcooler\\b",
+    "heatsink",
+    "tower cooler",
+    "ქულერ"
+   ],
+   "not": [
+    "laptop",
+    "notebook"
+   ]
+  },
+  {
+   "leaf": "psu",
+   "any": [
+    "power supply",
+    "\\bpsu\\b",
+    "\\b\\d{3,4}\\s*w\\b.*(80\\s*\\+|80 plus|bronze|gold|platinum|titanium|modular|atx)",
+    "კვების ბლოკ"
+   ],
+   "not": [
+    "\\b\\d+(\\.\\d+)?v\\b"
+   ]
+  },
+  {
+   "leaf": "mini_pc",
+   "any": [
+    "mini ?pc",
+    "\\bnuc\\b",
+    "mini desktop"
+   ],
+   "not": [
+    "switch",
+    "router"
+   ]
+  },
+  {
+   "leaf": "aio",
+   "any": [
+    "all[- ]in[- ]one",
+    "\\baio\\b"
+   ],
+   "not": [
+    "cool",
+    "liquid",
+    "printer"
+   ]
+  },
+  {
+   "leaf": "laptops",
+   "any": [
+    "laptop",
+    "ნოუთბუქი\\b(?!ს)",
+    "core ?(ultra )?[3579][- ]\\d{3}[uhp]",
+    "\\b1[1-8](\\.\\d)?(\\\"|”)\\s*(fhd|wuxga|hd|qhd|oled|2k|2\\.5k|3k|ips)",
+    "notebook",
+    "macbook",
+    "thinkpad",
+    "vivobook",
+    "zenbook",
+    "ideapad",
+    "thinkbook",
+    "\\brog (strix [gs]\\d|zephyrus|flow)",
+    "\\btuf gaming (f|a)(15|16|17|18)\\b",
+    "\\bfa\\d{3}[a-z]{2}\\b",
+    "\\bnitro v\\b",
+    "aspire",
+    "inspiron",
+    "latitude",
+    "probook",
+    "elitebook",
+    "pavilion",
+    "victus",
+    "\\bomen\\b",
+    "\\blegion\\b",
+    "\\bloq\\b",
+    "ლეპტოპ"
+   ],
+   "not": [
+    "monitor",
+    "bag",
+    "backpack",
+    "sleeve",
+    "stand",
+    "cooler",
+    "adapter",
+    "charger",
+    "lock",
+    "cable"
+   ]
+  },
+  {
+   "leaf": "desktops",
+   "any": [
+    "desktop(?! switch)",
+    "\\bpc\\b.*(core|ryzen|intel|amd)",
+    "workstation",
+    "tower pc",
+    "gaming pc",
+    "\\bsff\\b"
+   ],
+   "not": [
+    "switch",
+    "router",
+    "gateway",
+    "\\bnas\\b",
+    "dimm",
+    "ddr\\d",
+    "\\bport\\b"
+   ]
+  },
+  {
+   "leaf": "tablets",
+   "any": [
+    "tablet",
+    "\\bipad\\b",
+    "\\btab\\s?[a-z]?\\d",
+    "\\bpad\\s?\\d"
+   ],
+   "not": [
+    "holder",
+    "stand",
+    "\\bcase\\b",
+    "cover",
+    "keyboard",
+    "folio"
+   ]
+  },
+  {
+   "leaf": "handhelds",
+   "any": [
+    "rog ally",
+    "legion go",
+    "steam deck",
+    "handheld"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "gpu",
+   "any": [
+    "video card",
+    "graphics? card",
+    "geforce",
+    "radeon",
+    "\\brtx\\s?\\d{4}",
+    "\\bgtx\\s?\\d{3,4}",
+    "\\brx\\s?\\d{4}",
+    "\\barc a\\d{3}",
+    "\\bvga\\b",
+    "ვიდეო ბარათ",
+    "ვიდეო დაფ"
+   ],
+   "not": [
+    "cable",
+    "adapter",
+    "converter",
+    "support",
+    "holder",
+    "stand",
+    "laptop",
+    "notebook",
+    "monitor",
+    "adaptor",
+    "\\bto vga\\b",
+    "vga (female|male)"
+   ]
+  },
+  {
+   "leaf": "motherboards",
+   "any": [
+    "\\b[abhxzq][3-9]\\d0[a-z]{0,2}\\b.{0,40}\\b(d4|d5|ddr[45]|wifi|atx|matx|m-atx|itx)\\b",
+    "\\b(prime|rog strix|rog maximus|maximus|rog crosshair|tuf gaming|aorus|mag|mpg|meg|pro)\\b.{0,15}\\b[abhxzq][3-9]\\d0[a-z]{0,2}\\b"
+   ],
+   "not": [
+    "laptop",
+    "notebook",
+    "cooler"
+   ]
+  },
+  {
+   "leaf": "motherboards",
+   "any": [
+    "motherboard",
+    "mainboard",
+    "\\b[abhxzq]\\d{3}[a-z]?\\b.*\\b(ddr[45]|atx|matx|m-atx|itx|wifi|lga|am[45])",
+    "დედა დაფ"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "consoles",
+   "any": [
+    "playstation 5",
+    "\\bps5\\b.*console",
+    "xbox series",
+    "nintendo switch(?!.*(charger|case|gan))"
+   ],
+   "not": [
+    "controller",
+    "headset"
+   ]
+  },
+  {
+   "leaf": "desktops",
+   "any": [
+    "thinkcentre(?! neo 50a)",
+    "expertcenter",
+    "optiplex",
+    "prodesk",
+    "elitedesk",
+    "blackview mp\\d",
+    "\\bnex\\d{2}\\b"
+   ],
+   "not": [
+    "monitor"
+   ]
+  },
+  {
+   "leaf": "aio",
+   "any": [
+    "neo 50a",
+    "ideacentre aio"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "cpu",
+   "any": [
+    "processor",
+    "\\bcpu\\b",
+    "ryzen [3579]",
+    "core i[3579]",
+    "core ultra",
+    "\\bxeon\\b",
+    "athlon",
+    "pentium",
+    "celeron",
+    "პროცესორ"
+   ],
+   "not": [
+    "cooler",
+    "fan",
+    "laptop",
+    "notebook",
+    "desktop",
+    "\\bpc\\b",
+    "\\b(4|8|16|24|32|64)\\s?gb\\b",
+    "/\\d+gb",
+    "w11",
+    "win ?11"
+   ]
+  },
+  {
+   "leaf": "ram",
+   "any": [
+    "\\bram\\b",
+    "\\bddr[345]\\b",
+    "ddr[345]-?\\d{4}",
+    "\\bdimm\\b",
+    "so-?dimm",
+    "udimm",
+    "memory module",
+    "ოპერატიულ"
+   ],
+   "not": [
+    "laptop",
+    "notebook",
+    "motherboard",
+    "heatsink"
+   ]
+  },
+  {
+   "leaf": "cases",
+   "any": [
+    "computer case",
+    "pc case",
+    "gaming case",
+    "chassis",
+    "(mid|midi|full|mini)[- ]?tower",
+    "\\bcase\\b",
+    "ქეისი",
+    "miditower"
+   ],
+   "not": [
+    "phone",
+    "tablet",
+    "ssd",
+    "hdd",
+    "carrying",
+    "laptop",
+    "notebook",
+    "fan",
+    "switch",
+    "cable",
+    "\\bport\\b"
+   ]
+  },
+  {
+   "leaf": "odd",
+   "any": [
+    "dvd",
+    "blu-?ray",
+    "optical drive"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "pci_cards",
+   "any": [
+    "pci-?e? card",
+    "\\bpcie\\b.*(card|adapter)"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "network_switches",
+   "any": [
+    "(tp-link|mercusys|d-link|cisco|netgear|zyxel|mikrotik|ubiquiti|ruijie).{0,30}\\bswitch\\b",
+    "\\bcrs\\d{3}",
+    "\\brb260",
+    "\\bcss\\d{3}",
+    "\\bswitch\\b.*(port|gigabit|poe|managed|desktop)",
+    "\\b\\d+-port\\b.*switch",
+    "poe switch",
+    "\\bsg\\d{3,4}",
+    "tl-sg\\d+",
+    "tl-sf\\d+",
+    "\\bls\\d{3,4}g?\\b"
+   ],
+   "not": [
+    "kvm",
+    "hdmi"
+   ]
+  },
+  {
+   "leaf": "wireless_bridges",
+   "any": [
+    "litebeam",
+    "powerbeam",
+    "nanobeam",
+    "nanostation",
+    "\\bwap\\b",
+    "airmax",
+    "\\bunifi\\b.*\\b(ap|u6|u7)\\b",
+    "access point",
+    "\\beap\\d{3}"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "routers",
+   "any": [
+    "router",
+    "\\bccr\\d{4}",
+    "\\bhap\\b",
+    "\\bmb\\d{3}-\\dg\\b",
+    "\\barcher\\b",
+    "mesh",
+    "\\bdeco\\b",
+    "access point",
+    "\\bomada\\b",
+    "\\beap\\d{3}",
+    "range extender",
+    "repeater",
+    "როუტერ"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "network_adapters",
+   "any": [
+    "wi-?fi adapter",
+    "wireless adapter",
+    "lan adapter",
+    "usb lan",
+    "ethernet adapter",
+    "bluetooth adapter",
+    "network adapter",
+    "usb wifi",
+    "\\bwifi\\b.*\\b(usb|pcie)\\b",
+    "\\b(usb|pcie)\\b.*\\bwifi\\b"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "splitters",
+   "any": [
+    "splitter",
+    "\\bkvm\\b",
+    "hdmi switch",
+    "switcher",
+    "\\bmatrix\\b"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "lightning_cables",
+   "any": [
+    "lightning"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "network_cables",
+   "any": [
+    "patch ?cord",
+    "\\b305\\s?m\\b",
+    "fiber optic(?!.*(dp|hdmi))",
+    "\\bcat\\s?[5678]e?\\b",
+    "\\brj-?45\\b",
+    "\\butp\\b",
+    "\\bftp\\b",
+    "network cable",
+    "lan cable",
+    "ethernet cable",
+    "ქსელის კაბელ"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "video_cables",
+   "any": [
+    "(hdmi|displayport|\\bdp\\d?(\\.\\d)?\\b|\\bdvi\\b|\\bvga\\b).{0,60}(cable|adapter|converter|male|female|extender)",
+    "(cable|adapter|converter).{0,40}(hdmi|displayport|\\bdvi\\b)"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "audio_cables",
+   "any": [
+    "3\\.5\\s?mm",
+    "\\baux\\b",
+    "\\d?rca\\b",
+    "audio (cable|adapter)",
+    "optical (audio|cable|toslink)",
+    "toslink"
+   ],
+   "not": [
+    "headset",
+    "headphone",
+    "speaker"
+   ]
+  },
+  {
+   "leaf": "power_cords",
+   "any": [
+    "power (cord|cable)",
+    "\\bc13\\b",
+    "\\bc5\\b",
+    "\\bc7\\b",
+    "schuko"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "pc_internal_cables",
+   "any": [
+    "\\bsata (cable|power)",
+    "molex",
+    "24-?pin",
+    "\\b8-?pin\\b.*(extension|cable)",
+    "pcie (extension|cable)",
+    "extension cable.*(psu|atx)",
+    "internal (usb|cable)"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "power_cords",
+   "any": [
+    "კვების კაბელ"
+   ],
+   "not": [
+    "ნოუთბუქ",
+    "ლეპტოპ"
+   ]
+  },
+  {
+   "leaf": "laptop_adapters",
+   "any": [
+    "(ნოუთბუქ|ლეპტოპ).{0,20}(კვებ|დამტენ)"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "network_accessories",
+   "any": [
+    "\\bsfp\\+?\\b",
+    "patch panel",
+    "\\bqsfp",
+    "media converter",
+    "\\bs-rj\\d"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "usb_cables",
+   "any": [
+    "usb.{0,40}cable",
+    "type-?c.{0,40}cable",
+    "cable.{0,40}(usb|type-?c)",
+    "micro ?usb",
+    "usb-?c to"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "usb_cables",
+   "any": [
+    "\\bcable\\b",
+    "კაბელ"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "adapters",
+   "any": [
+    "adapt[oe]r",
+    "converter",
+    "\\botg\\b",
+    "\\bconnector\\b",
+    "\\bjack\\b",
+    "გადამყვან",
+    "ადაპტერ"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "cable_management",
+   "any": [
+    "cable (tie|organizer|clip|management|holder|sleeve)",
+    "velcro"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "chairs",
+   "any": [
+    "chair",
+    "სკამ",
+    "\\bseat\\b"
+   ],
+   "not": [
+    "wheel",
+    "pillow",
+    "cushion"
+   ]
+  },
+  {
+   "leaf": "desks",
+   "any": [
+    "desk\\b",
+    "\\btable\\b",
+    "მაგიდ"
+   ],
+   "not": [
+    "lamp",
+    "mount",
+    "\\bpad\\b",
+    "\\bmat\\b",
+    "tabletop",
+    "desk ?mat",
+    "desk ?pad"
+   ]
+  },
+  {
+   "leaf": "furniture_accessories",
+   "any": [
+    "pillow",
+    "cushion",
+    "wheels",
+    "footrest",
+    "ბალიშ"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "cleaning",
+   "any": [
+    "clean",
+    "wipe",
+    "\\bdust",
+    "სუფთ",
+    "საწმენდ",
+    "compressed air"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "testers",
+   "any": [
+    "tester",
+    "multimeter"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "tools",
+   "any": [
+    "screwdriver",
+    "tool ?kit",
+    "crimp",
+    "\\bpliers\\b",
+    "soldering",
+    "\\btool\\b"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "printers",
+   "any": [
+    "printer",
+    "\\blbp\\d",
+    "პრინტერ"
+   ],
+   "not": [
+    "mfp",
+    "multifunction",
+    "all-in-one",
+    "\\bmfc\\b",
+    "scan",
+    "copy",
+    "\\bmf\\d{3,4}"
+   ]
+  },
+  {
+   "leaf": "mfp",
+   "any": [
+    "\\bmfp\\b",
+    "all-in-one.{0,20}printer",
+    "\\bmf\\d{3,4}",
+    "multifunction",
+    "\\bmfc\\b",
+    "printer.*(scan|copy)",
+    "(scan|copy).*printer"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "scanners",
+   "any": [
+    "scanner",
+    "სკანერ"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "ip_cameras",
+   "any": [
+    "\\bimou\\b",
+    "\\bdahua\\b",
+    "\\bezviz\\b"
+   ],
+   "not": [
+    "switch",
+    "router",
+    "monitor",
+    "sd ?card",
+    "lock",
+    "doorbell"
+   ]
+  },
+  {
+   "leaf": "monitors",
+   "any": [
+    "monitor",
+    "მონიტორ",
+    "\\bdisplay\\b.*\\b\\d{2}(\\.\\d)?\\\"",
+    "\\b(2[2-9]|3[0-9]|4[0-9])(\\.\\d)?\\s*(\\\"|”|''|inch|ინჩ)\\b.*(ips|va|hz|fhd|qhd|uhd|4k|oled)"
+   ],
+   "not": [
+    "monitor (lamp|light)",
+    "monitor (stand|arm)",
+    "energy monitor",
+    "monitoring",
+    "როზეტ"
+   ]
+  },
+  {
+   "leaf": "tvs",
+   "any": [
+    "\\btv\\b",
+    "television",
+    "ტელევიზორ",
+    "smart tv",
+    "google tv",
+    "android tv"
+   ],
+   "not": [
+    "box",
+    "stick",
+    "mount",
+    "bracket",
+    "gamepad",
+    "remote"
+   ]
+  },
+  {
+   "leaf": "smartphones",
+   "any": [
+    "smartphone",
+    "\\biphone\\b",
+    "galaxy [asz]\\d",
+    "redmi",
+    "\\bpixel \\d"
+   ],
+   "not": [
+    "case",
+    "glass",
+    "cable",
+    "charger"
+   ]
+  },
+  {
+   "leaf": "wearables",
+   "any": [
+    "smart ?watch",
+    "fitness (band|tracker)",
+    "\\bband \\d"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "car_holders",
+   "any": [
+    "car (holder|mount)",
+    "phone holder"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "paper",
+   "any": [
+    "\\bpaper\\b",
+    "ქაღალდ"
+   ],
+   "not": []
+  },
+  {
+   "leaf": "phone_accessories",
+   "any": [
+    "holder",
+    "phone",
+    "smartphone",
+    "selfie",
+    "magsafe"
+   ],
+   "not": []
+  }
+ ]
+}

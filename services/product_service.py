@@ -104,6 +104,10 @@ class ProductService:
         """ინახავს VRTX API-დან წამოღებულ პროდუქტებს"""
         self._import_api_products(vrtx_products, "vrtx", "VRTX")
 
+    def import_yversy_products(self, yversy_products):
+        """ინახავს Yversy API-დან წამოღებულ პროდუქტებს"""
+        self._import_api_products(yversy_products, "yversy", "Yversy")
+
     def _import_api_products(self, products, distributor_key: str, label: str):
         if not products:
             return
