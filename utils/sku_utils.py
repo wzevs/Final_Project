@@ -44,7 +44,18 @@ def normalize_sku(value) -> str:
     """SKU შედარებისთვის: uppercase, /-მდე, პუნქტუაციის გარეშე."""
     if is_empty_code(value):
         return ""
-    cleaned = _clean_token(str(value))
+    # Excel float: 93295.0 → 93295 (არა 932950)
+    if isinstance(value, (int, float)):
+        try:
+            num = float(value)
+            if num == int(num):
+                return str(int(num))
+        except (TypeError, ValueError):
+            pass
+    text = str(value).strip()
+    if re.fullmatch(r"\d+\.0+", text):
+        return str(int(float(text)))
+    cleaned = _clean_token(text)
     return re.sub(r"[^A-Z0-9]", "", cleaned.upper())
 
 

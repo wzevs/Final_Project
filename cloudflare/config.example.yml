@@ -1,0 +1,11 @@
+# Cloudflare Tunnel — Inventory Manager
+# ეს ფაილი არის შაბლონი. რეალური config.yml იგენერირება setup სკრიპტით
+# და .gitignore-შია (credentials-თან ერთად).
+
+tunnel: REPLACE_TUNNEL_UUID
+credentials-file: REPLACE_CREDENTIALS_PATH
+
+ingress:
+  - hostname: admin.geekspot.ge
+    service: http://127.0.0.1:8501
+  - service: http_status:404

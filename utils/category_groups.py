@@ -1,95 +1,95 @@
-"""კატეგორიების ზედა დონის ჯგუფები — config/category_groups.json."""
+"""კატეგორიების ხე UI-სთვის — config/category_tree.json (utils/categorizer.py).
+
+add_group_column() DataFrame-ს უმატებს:
+  - "მომწოდებლის კატეგორია" — ორიგინალი (ბაზაში შენახული) კატეგორია
+  - "კატეგორია"  — ერთიანი ხის ფოთოლი (ქართული სახელი)
+  - "ჯგუფი"      — ზედა დონის ჯგუფი (ქართული სახელი)
+  - "category_id" / "group_id" — სტაბილური id-ები ბაზისა და საიტისთვის
+  - "საიტზე"     — ჩანს თუ არა საიტზე (visible_on_site)
+  - "კატეგორიზაცია" — როგორ დადგინდა: override / path / alias / alias+name / name / review
+"""
 
 from __future__ import annotations
 
-import json
 from functools import lru_cache
-from pathlib import Path
 
 import pandas as pd
 
-_CONFIG_PATH = Path(__file__).resolve().parent.parent / "config" / "category_groups.json"
+from utils import categorizer
 
-
-@lru_cache(maxsize=1)
-def _load_config() -> dict:
-    with _CONFIG_PATH.open(encoding="utf-8") as f:
-        return json.load(f)
+RAW_COL = "მომწოდებლის კატეგორია"
 
 
 def get_group_definitions() -> list[dict]:
-    """ჯგუფების სია order-ის მიხედვით."""
-    cfg = _load_config()
-    return sorted(cfg["groups"], key=lambda g: g.get("order", 50))
+    """ჯგუფების სია order-ის მიხედვით (label = ქართული სახელი)."""
+    out = []
+    for g in categorizer.groups():
+        out.append({
+            **g,
+            "label": g["ka"],
+            "categories": [leaf["ka"] for leaf in g["leaves"]],
+        })
+    return out
 
 
 def get_fallback_group() -> str:
-    return _load_config().get("fallback", "სხვა")
+    return categorizer.leaf_info(categorizer.fallback_leaf()).group_ka
 
 
 @lru_cache(maxsize=1)
-def _build_exact_map() -> dict[str, str]:
-    mapping: dict[str, str] = {}
-    for group in get_group_definitions():
-        label = group["label"]
-        for cat in group.get("categories", []):
-            mapping[str(cat).strip()] = label
-    return mapping
+def _label_to_leaf() -> dict[str, str]:
+    return {leaf.ka: leaf.id for leaf in categorizer.leaves().values()}
 
 
-@lru_cache(maxsize=1)
-def _build_keyword_rules() -> list[tuple[str, tuple[str, ...]]]:
-    rules: list[tuple[str, tuple[str, ...]]] = []
-    for group in get_group_definitions():
-        keywords = tuple(k.lower() for k in group.get("keywords", []) if k)
-        if keywords:
-            rules.append((group["label"], keywords))
-    return rules
+@lru_cache(maxsize=50_000)
+def _categorize_cached(raw: str, name: str, distributor: str) -> tuple[str, str]:
+    res = categorizer.categorize(raw, name, distributor)
+    return res.leaf_id, res.method
 
 
-def resolve_category_group(
-    category: str,
-    distributor: str | None = None,
-) -> str:
-    """მშობელი ჯგუფი კონკრეტული კატეგორიისთვის."""
-    if distributor and str(distributor).strip().upper() == "YVERSY":
-        return "Yversy"
+def clear_cache() -> None:
+    _categorize_cached.cache_clear()
+    _label_to_leaf.cache_clear()
+    categorizer.reload()
 
-    raw = str(category or "").strip()
-    if not raw:
-        return get_fallback_group()
 
-    exact = _build_exact_map()
-    if raw in exact:
-        return exact[raw]
-
-    lower = raw.lower()
-    for label, keywords in _build_keyword_rules():
-        if any(kw in lower for kw in keywords):
-            return label
-
-    return get_fallback_group()
+def resolve_category_group(category: str, distributor: str | None = None, name: str = "") -> str:
+    """ჯგუფის სახელი — category შეიძლება იყოს ფოთლის სახელი ან მომწოდებლის კატეგორია."""
+    leaf_id = _label_to_leaf().get(str(category or "").strip())
+    if not leaf_id:
+        leaf_id, _ = _categorize_cached(str(category or ""), str(name or ""), str(distributor or ""))
+    return categorizer.leaf_info(leaf_id).group_ka
 
 
 def add_group_column(
     df: pd.DataFrame,
     category_col: str = "კატეგორია",
     distributor_col: str = "მომწოდებელი",
+    name_col: str = "დასახელება",
 ) -> pd.DataFrame:
-    """DataFrame-ს უმატებს 'ჯგუფი' სვეტს."""
-    if df.empty or category_col not in df.columns:
+    """ერთიანი კატეგორია + ჯგუფი. განმეორებით გამოძახება უსაფრთხოა."""
+    if df.empty or category_col not in df.columns or "category_id" in df.columns:
         return df
     out = df.copy()
-    if distributor_col in out.columns:
-        out["ჯგუფი"] = out.apply(
-            lambda row: resolve_category_group(
-                row.get(category_col, ""),
-                row.get(distributor_col, ""),
-            ),
-            axis=1,
-        )
-    else:
-        out["ჯგუფი"] = out[category_col].map(resolve_category_group)
+    out[RAW_COL] = out[category_col].fillna("").astype(str)
+    names = out[name_col].fillna("").astype(str) if name_col in out.columns else pd.Series("", index=out.index)
+    dists = (
+        out[distributor_col].fillna("").astype(str)
+        if distributor_col in out.columns
+        else pd.Series("", index=out.index)
+    )
+    results = [
+        _categorize_cached(raw, name, dist)
+        for raw, name, dist in zip(out[RAW_COL], names, dists)
+    ]
+    leaf_ids = [r[0] for r in results]
+    infos = [categorizer.leaf_info(lid) for lid in leaf_ids]
+    out["category_id"] = leaf_ids
+    out["group_id"] = [i.group_id for i in infos]
+    out[category_col] = [i.ka for i in infos]
+    out["ჯგუფი"] = [i.group_ka for i in infos]
+    out["საიტზე"] = [i.visible_on_site for i in infos]
+    out["კატეგორიზაცია"] = [r[1] for r in results]
     return out
 
 

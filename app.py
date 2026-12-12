@@ -6,7 +6,9 @@ import streamlit_authenticator as stauth
 from database.database_manager import DatabaseManager
 from dotenv import load_dotenv
 from services.storera_service import StoreraService
+from services.catalog_service import CatalogService
 from utils.category_groups import add_group_column, get_group_definitions
+from ui.category_review import render_category_review
 from utils.data_loader import load_inventory_df, sync_inventory
 
 STORERA_MAX_UPLOAD_BYTES = 10 * 1024 * 1024  # 10 MB
@@ -52,11 +54,13 @@ def _detail_category_key(group_label: str, category: str) -> str:
     return f"pricelist_cat_{group_label}__{category}"
 
 
-def _render_group_toggles(df: pd.DataFrame, distributor_filter: list) -> tuple[list[str], bool]:
+def _render_group_toggles(
+    df: pd.DataFrame, distributor_filter: list
+) -> tuple[list[str], bool, list[str] | None]:
     """ზედა დონის ჯგუფები + ოფციური დეტალური კატეგორიები."""
     sub = df[df["მომწოდებელი"].isin(distributor_filter)]
     if sub.empty:
-        return [], False
+        return [], False, None
 
     present_groups = sorted(sub["ჯგუფი"].dropna().astype(str).unique())
     icon_by_label = {g["label"]: g.get("icon", "") for g in get_group_definitions()}
@@ -92,8 +96,10 @@ def _render_group_toggles(df: pd.DataFrame, distributor_filter: list) -> tuple[l
         help="ჯგუფის ქვეშ ცალკეული კატეგორიების ჩართვა/გამორთვა",
     )
 
+    enabled_categories: list[str] | None = None
     if detail_mode and enabled_groups:
         st.sidebar.markdown("##### 📂 ქვეკატეგორიები")
+        enabled_categories = []
         for label in present_groups:
             if label not in enabled_groups:
                 continue
@@ -108,57 +114,70 @@ def _render_group_toggles(df: pd.DataFrame, distributor_filter: list) -> tuple[l
                     cat_df = group_df[group_df["კატეგორია"] == cat]
                     count = len(cat_df)
                     in_stock = int((cat_df["რაოდენობა"] > 0).sum())
-                    st.checkbox(f"{cat} — {count} ({in_stock})", key=key)
+                    if st.checkbox(f"{cat} — {count} ({in_stock})", key=key):
+                        enabled_categories.append(cat)
 
-    return enabled_groups, detail_mode
+    return enabled_groups, detail_mode, enabled_categories
 
 
-def render_pricelist_ui(df: pd.DataFrame, filters_in_sidebar: bool = True):
-    """ფასლისტის ნახვა: მომწოდებლები, ჯგუფების ჩექბოქსები, ძებნა, ცხრილი."""
+def _render_sidebar_filters(df: pd.DataFrame) -> dict:
+    """Sidebar ფილტრები — ტაბებამდე (ფასლისტი + Catalog Publish იგივეს იყენებს)."""
     df = add_group_column(df)
-    filter_container = st.sidebar if filters_in_sidebar else st
-
-    if filters_in_sidebar:
-        filter_container.markdown("##### 🔍 ფილტრები")
+    st.sidebar.markdown("##### 🔍 ფილტრები")
 
     all_distributors = sorted(df["მომწოდებელი"].unique())
-    selected_distributors = filter_container.multiselect(
+    selected_distributors = st.sidebar.multiselect(
         "მომწოდებლები",
         options=all_distributors,
         default=all_distributors,
         key="pricelist_distributors",
     )
 
-    if filters_in_sidebar:
-        enabled_groups, detail_mode = _render_group_toggles(df, selected_distributors)
-    else:
-        enabled_groups = sorted(df["ჯგუფი"].unique())
-        detail_mode = False
+    enabled_groups, detail_mode, enabled_categories = _render_group_toggles(
+        df, selected_distributors
+    )
 
-    search_query = st.text_input("🔎 ძებნა (სახელი / SKU)", "", key="pricelist_search")
-    only_in_stock = st.checkbox("მხოლოდ მარაგში", value=False, key="pricelist_in_stock")
+    return {
+        "distributors": selected_distributors,
+        "groups": enabled_groups,
+        "categories": enabled_categories,
+        "detail_mode": detail_mode,
+    }
+
+
+def _apply_inventory_filters(df: pd.DataFrame, filters: dict) -> pd.DataFrame:
+    """იგივე ფილტრი, რაც ფასლისტის ცხრილზე."""
+    df = add_group_column(df)
+    selected_distributors = filters.get("distributors") or []
+    enabled_groups = filters.get("groups") or []
+    enabled_categories = filters.get("categories")
+    detail_mode = filters.get("detail_mode", False)
 
     mask = df["მომწოდებელი"].isin(selected_distributors)
     if enabled_groups:
         mask = mask & df["ჯგუფი"].isin(enabled_groups)
-    if detail_mode and enabled_groups:
-        detail_mask = pd.Series(False, index=df.index)
-        for label in enabled_groups:
-            group_df = df[df["ჯგუფი"] == label]
-            for cat in group_df["კატეგორია"].dropna().astype(str).unique():
-                if st.session_state.get(_detail_category_key(label, cat), True):
-                    detail_mask |= (df["ჯგუფი"] == label) & (df["კატეგორია"] == cat)
-        mask = mask & detail_mask
+    if detail_mode and enabled_groups and enabled_categories is not None:
+        mask = mask & df["კატეგორია"].isin(enabled_categories)
+    return df[mask].copy()
+
+
+def render_pricelist_ui(df: pd.DataFrame, filters: dict):
+    """ფასლისტის ნახვა: ძებნა, ცხრილი (ფილტრები sidebar-ში)."""
+    df = add_group_column(df)
+    selected_distributors = filters.get("distributors") or []
+
+    search_query = st.text_input("🔎 ძებნა (სახელი / SKU)", "", key="pricelist_search")
+    only_in_stock = st.checkbox("მხოლოდ მარაგში", value=False, key="pricelist_in_stock")
+
+    filtered_df = _apply_inventory_filters(df, filters)
     if search_query:
         q = search_query.strip()
-        mask = mask & (
-            df["დასახელება"].str.contains(q, case=False, na=False)
-            | df["SKU"].astype(str).str.contains(q, case=False, na=False)
-        )
+        filtered_df = filtered_df[
+            filtered_df["დასახელება"].str.contains(q, case=False, na=False)
+            | filtered_df["SKU"].astype(str).str.contains(q, case=False, na=False)
+        ]
     if only_in_stock:
-        mask = mask & (df["რაოდენობა"] > 0)
-
-    filtered_df = df[mask].copy()
+        filtered_df = filtered_df[filtered_df["რაოდენობა"] > 0]
 
     st.caption(
         f"ნაჩვენებია **{len(filtered_df)}** / {len(df)} პროდუქტი · "
@@ -218,13 +237,29 @@ def render_inventory_ui(db: DatabaseManager, filters_in_sidebar: bool = True):
         st.warning("მონაცემები ცარიელია. დააჭირეთ 'მონაცემების სინქრონიზაცია'-ს.")
         return
 
-    tab_pricelist, tab_storera = st.tabs(["📦 ფასლისტები", "🛒 Storera"])
+    if filters_in_sidebar:
+        filters = _render_sidebar_filters(df)
+    else:
+        df_with_groups = add_group_column(df)
+        filters = {
+            "distributors": sorted(df_with_groups["მომწოდებელი"].unique()),
+            "groups": sorted(df_with_groups["ჯგუფი"].dropna().unique()),
+            "categories": None,
+            "detail_mode": False,
+        }
+
+    tab_pricelist, tab_categories, tab_storera = st.tabs(
+        ["📦 ფასლისტები", "🏷️ კატეგორიები", "🛒 Storera"]
+    )
 
     with tab_pricelist:
-        render_pricelist_ui(df, filters_in_sidebar=filters_in_sidebar)
+        render_pricelist_ui(df, filters)
+
+    with tab_categories:
+        render_category_review(df)
 
     with tab_storera:
-        render_storera_ui(db)
+        render_storera_ui(db, filters)
 
 
 def _storera_excel_download(df: pd.DataFrame, file_name: str, button_key: str, label: str):
@@ -241,12 +276,52 @@ def _storera_excel_download(df: pd.DataFrame, file_name: str, button_key: str, l
     )
 
 
-def render_storera_ui(db_manager: DatabaseManager):
+def _render_storera_sync_summary(summary: dict):
+    """Storera სინქრონიზაციის მოკლე შეჯამება."""
+    m1, m2, m3, m4 = st.columns(4)
+    m1.metric("სულ ხაზები", summary["total"])
+    m2.metric("დასინქრონებული", summary["matched"])
+    m3.metric("ცვლილება", summary["changed"])
+    m4.metric("დაუსმეჩებელი", summary["unmatched"])
+
+    if summary["changed"] > 0:
+        c1, c2, c3, c4 = st.columns(4)
+        c1.metric("✅ ჩაირთო", summary["turned_on"])
+        c2.metric("❌ გამოირთო", summary["turned_off"])
+        c3.metric("🔄 მარაგი შეიცვალა", summary["qty_updated"])
+        c4.metric("უცვლელი (match)", summary["matched_unchanged"])
+
+    if summary.get("deactivated_unmatched", 0) > 0:
+        st.info(
+            f"გამოირთა მომწოდებლებში აღარ არსებული: **{summary['deactivated_unmatched']}** "
+            "(მარაგი 0, აქტიური 0)"
+        )
+
+    if summary["pc_build_skipped"] > 0:
+        st.caption(
+            f"PC build კატეგორიები გამოტოვებულია: {summary['pc_build_skipped']} პროდუქტი"
+        )
+
+
+def _render_catalog_summary(summary: dict):
+    c1, c2, c3, c4 = st.columns(4)
+    c1.metric("კანდიდატები", summary["candidates"])
+    c2.metric("Ready to publish", summary["ready"])
+    c3.metric("Blocked", summary["blocked"])
+    c4.metric("სურათი საჭიროა", summary["missing_image"])
+    st.caption(
+        "სურათის ლინკი ცარიელია — Storera-ში ხელით ატვირთე მწარმოებლის საიტიდან. "
+        "Vest API ინტეგრაცია შემდეგ ეტაპზე."
+    )
+
+
+def render_storera_ui(db_manager: DatabaseManager, filters: dict | None = None):
     """Storera-ს ექსელის სინქრონიზაცია — მარაგი SKU-ით."""
     st.subheader("🔄 Storera სინქრონიზაცია")
     st.caption(
-        "ატვირთე Storera-ს ექსპორტი (.xlsx). მარაგი: **1C / FINA / FMG ↔ VRTX**, "
-        "შემდეგ **შიდა კოდი ↔ SKU**. მარაგი 0 → არააქტიური, >0 → აქტიური."
+        "ატვირთე Storera-ს ექსპორტი (.xlsx). მარაგი: **1C ↔ VRTX**, "
+        "შემდეგ **შიდა კოდი ↔ SKU**, შემდეგ **1C ↔ Alta** (fallback). "
+        "მარაგი 0 → არააქტიური. თუ პროდუქტი მომწოდებლის ბაზიდან გაქრა — გამოირთვება."
     )
 
     storera_file = st.file_uploader(
@@ -263,23 +338,40 @@ def render_storera_ui(db_manager: DatabaseManager):
 
             storera_input_df = pd.read_excel(storera_file)
 
+            deactivate_missing = st.checkbox(
+                "გამორთე, თუ მომწოდებლებში აღარ არის (გაყიდული/ამოღებული)",
+                value=True,
+                key="storera_deactivate_missing",
+                help="SKU ან 1C კოდი აქვს, მაგრამ ბაზაში ვერ მოიძებნა — მარაგი 0, აქტიური 0",
+            )
+            deactivate_empty = st.checkbox(
+                "გამორთე კოდების გარეშე პროდუქტებიც",
+                value=False,
+                key="storera_deactivate_empty",
+                help="ერთჯერადი cleanup-ისთვის; ყოველდღიურ სინქზე ჩვეულებრივ გამორთული",
+            )
+
             if st.button("სინქრონიზაცია", key="storera_sync_btn", type="primary"):
                 storera_service = StoreraService(db_manager)
 
                 with st.spinner("მარაგების სინქრონიზაცია..."):
-                    final_df, changes_df, unmatched_df = storera_service.process_storera_feed(
-                        storera_input_df
+                    final_df, changes_df, unmatched_df, summary = storera_service.process_storera_feed(
+                        storera_input_df,
+                        deactivate_missing_from_supplier=deactivate_missing,
+                        deactivate_empty_codes=deactivate_empty,
                     )
 
                 st.success("სინქრონიზაცია დასრულდა.")
+                _render_storera_sync_summary(summary)
 
                 if not changes_df.empty:
-                    st.dataframe(changes_df, width="stretch", hide_index=True)
+                    with st.expander(f"ცვლილებები ({summary['changed']})", expanded=False):
+                        st.dataframe(changes_df, width="stretch", hide_index=True)
                 else:
                     st.info("მარაგის ცვლილება არ მოხდა.")
 
                 if unmatched_df is not None and not unmatched_df.empty:
-                    with st.expander(f"დაუსმეჩებელი პროდუქტები ({len(unmatched_df)})"):
+                    with st.expander(f"დაუსმეჩებელი პროდუქტები ({summary['unmatched']})", expanded=False):
                         st.dataframe(unmatched_df, width="stretch", hide_index=True)
 
                 _storera_excel_download(
@@ -290,6 +382,107 @@ def render_storera_ui(db_manager: DatabaseManager):
                 )
         except Exception as e:
             st.error(f"ფაილის დამუშავებისას მოხდა შეცდომა: {e}")
+
+    st.divider()
+    st.subheader("📤 Catalog Publish — ახალი პროდუქტები")
+    st.caption(
+        "ბაზიდან გენერირდება **იგივე Storera ექსელის ფორმატი** (28 სვეტი). "
+        "კატეგორიის ფილტრი იღებს **მარცხენა sidebar**-ის არჩევანს (ფასლისტების ტაბი)."
+    )
+
+    catalog_existing = st.file_uploader(
+        "არსებული Storera ექსპორტი (დუბლიკატების გამოსარიცხად)",
+        type=["xlsx"],
+        key="storera_catalog_existing_upload",
+    )
+
+    supplier_df = db_manager.fetch_products_dataframe()
+    filters = filters or {
+        "distributors": [],
+        "groups": [],
+        "categories": None,
+        "detail_mode": False,
+    }
+    enabled_groups = filters.get("groups") or []
+    enabled_categories = filters.get("categories")
+    selected_distributors = filters.get("distributors") or []
+
+    if enabled_groups:
+        groups_text = ", ".join(enabled_groups)
+        dist_text = ", ".join(selected_distributors) if selected_distributors else "—"
+        cat_note = ""
+        if enabled_categories is not None:
+            cat_note = f" · კატეგორიები: {len(enabled_categories)}"
+        st.info(f"**Sidebar ფილტრი:** {groups_text} · მომწოდებლები: {dist_text}{cat_note}")
+    else:
+        st.warning("მარცხენა sidebar-ში აირჩიე მინიმუმ ერთი ჯგუფი (ფასლისტების ფილტრები).")
+
+    col_a, col_b = st.columns(2)
+    with col_a:
+        catalog_in_stock = st.checkbox("მხოლოდ მარაგში", value=True, key="catalog_in_stock")
+    with col_b:
+        catalog_limit = st.number_input(
+            "ლიმიტი (0 = ყველა)",
+            min_value=0,
+            value=50,
+            step=10,
+            key="catalog_limit",
+        )
+
+    if enabled_groups:
+        preview_catalog = CatalogService(supplier_df)
+        preview_count = len(
+            preview_catalog.build_candidates(
+                existing_storera_df=(
+                    pd.read_excel(catalog_existing) if catalog_existing is not None else None
+                ),
+                in_stock_only=catalog_in_stock,
+                include_groups=enabled_groups,
+                include_categories=enabled_categories,
+                include_distributors=selected_distributors,
+            )
+        )
+        st.caption(f"შერჩეული ფილტრით: **{preview_count}** ახალი კანდიდატი (Storera-ში არ არის)")
+
+    if st.button("კატალოგის გენერაცია", key="catalog_generate_btn", type="primary"):
+        try:
+            if not enabled_groups:
+                st.warning("აირჩიე მინიმუმ ერთი ჯგუფი.")
+                return
+
+            existing_df = pd.read_excel(catalog_existing) if catalog_existing is not None else None
+
+            catalog = CatalogService(supplier_df)
+            candidates = catalog.build_candidates(
+                existing_storera_df=existing_df,
+                in_stock_only=catalog_in_stock,
+                include_groups=enabled_groups,
+                include_categories=enabled_categories,
+                include_distributors=selected_distributors,
+            )
+            if catalog_limit > 0:
+                candidates = candidates.head(int(catalog_limit))
+
+            ready_df, blocked_df, summary = catalog.generate_storera_excel(candidates)
+            st.success("კატალოგი მზადაა.")
+            _render_catalog_summary(summary)
+
+            if not ready_df.empty:
+                with st.expander(f"Ready პროდუქტები ({summary['ready']})", expanded=False):
+                    preview_cols = ["შიდა კოდი", "სახელი", "კატეგორია", "ფასი", "რაოდენობა", "აქტიური"]
+                    st.dataframe(ready_df[preview_cols], width="stretch", hide_index=True)
+                _storera_excel_download(
+                    ready_df,
+                    "storera_catalog_ready.xlsx",
+                    "storera_catalog_ready_download",
+                    "📥 ჩამოტვირთე Storera Upload (Ready)",
+                )
+
+            if blocked_df is not None and not blocked_df.empty:
+                with st.expander(f"Blocked ({summary['blocked']})", expanded=False):
+                    st.dataframe(blocked_df, width="stretch", hide_index=True)
+        except Exception as e:
+            st.error(f"კატალოგის გენერაციისას მოხდა შეცდომა: {e}")
 
 
 if __name__ == "__main__":

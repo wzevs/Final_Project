@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GEEKSPOT — PC კომპონენტები, გეიმინგი, აწყობილი კომპიუტერები</title>
+  <meta name="description" content="GeekSpot — პრემიუმ კომპიუტერული ტექნიკის მაღაზია საქართველოში. ვიდეო ბარათები, პროცესორები, მონიტორები, პერიფერია და აწყობილი PC-ები." />
+  <meta name="theme-color" content="#050505" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050505'/%3E%3Cpath d='M8 8h16v4H12v8h8v-3h-5v-4h9v11H8z' fill='%23E9F51F'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Saira:wght@200;300;400;500;600;700&family=Noto+Sans+Georgian:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">გადასვლა შიგთავსზე</a>
+
+  <!-- ===== Utility bar ===== -->
+  <div class="utility-bar">
+    <div class="container utility-bar__inner">
+      <ul class="utility-bar__perks">
+        <li><svg viewBox="0 0 24 24"><path d="M3 7h11v8H3zM14 10h4l3 3v2h-7z" /><circle cx="7" cy="17" r="2" /><circle cx="17" cy="17" r="2" /></svg>უფასო მიწოდება 300 ₾-დან</li>
+        <li><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" /><path d="M9 12l2 2 4-4" /></svg>ოფიციალური გარანტია</li>
+        <li><svg viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4z" /></svg>კონსულტაცია 10:00–20:00</li>
+      </ul>
+      <a class="utility-bar__promo" href="#featured">
+        RTX 50 სერია მარაგშია <span>იყიდე ახლავე</span>
+      </a>
+      <div class="utility-bar__right">
+        <a href="#support">მხარდაჭერა</a>
+        <button type="button" class="lang-switch" aria-label="ენა">KA</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Header ===== -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <button class="header__burger" type="button" aria-label="მენიუ" data-menu-toggle>
+        <span></span><span></span><span></span>
+      </button>
+
+      <a class="logo" href="#" aria-label="GeekSpot მთავარი">
+        <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M8 8h16v4H12v8h8v-3h-5v-4h9v11H8z" />
+        </svg>
+        <span class="logo__word">GEEK<em>SPOT</em></span>
+      </a>
+
+      <nav class="nav" aria-label="მთავარი ნავიგაცია">
+        <ul class="nav__list">
+          <li class="nav__item has-mega">
+            <button type="button" class="nav__link" aria-expanded="false">პროდუქტები</button>
+            <div class="mega">
+              <div class="container mega__grid">
+                <div class="mega__col">
+                  <h4>PC კომპონენტები</h4>
+                  <a href="#featured" data-cat="gpu">ვიდეო ბარათები</a>
+                  <a href="#featured" data-cat="cpu">პროცესორები</a>
+                  <a href="#featured" data-cat="mb">დედა დაფები</a>
+                  <a href="#featured" data-cat="ram">ოპერატიული (RAM)</a>
+                  <a href="#featured" data-cat="storage">SSD / მეხსიერება</a>
+                  <a href="#featured" data-cat="psu">კვების ბლოკები</a>
+                  <a href="#featured" data-cat="case">ქეისები</a>
+                  <a href="#featured" data-cat="cooling">გაგრილება</a>
+                </div>
+                <div class="mega__col">
+                  <h4>გეიმინგ პერიფერია</h4>
+                  <a href="#featured" data-cat="keyboard">კლავიატურები</a>
+                  <a href="#featured" data-cat="mouse">მაუსები</a>
+                  <a href="#featured" data-cat="headset">ყურსასმენები</a>
+                  <a href="#featured" data-cat="mic">მიკროფონები</a>
+                  <a href="#featured" data-cat="pad">მაუსპედები</a>
+                  <a href="#featured" data-cat="chair">სავარძლები და მაგიდები</a>
+                </div>
+                <div class="mega__col">
+                  <h4>კომპიუტერები</h4>
+                  <a href="#builds">GeekSpot აწყობილი PC</a>
+                  <a href="#featured" data-cat="laptop">ლეპტოპები</a>
+                  <a href="#featured" data-cat="monitor">მონიტორები</a>
+                  <a href="#featured" data-cat="network">ქსელი და UPS</a>
+                  <a href="#featured" data-cat="cable">კაბელები და ადაპტერები</a>
+                </div>
+                <div class="mega__feature">
+                  <span class="eyebrow">ახალი</span>
+                  <h3>GeekSpot Builds</h3>
+                  <p>სამი დონის აწყობილი კომპიუტერი — საოფისედან პრემიუმ სათამაშომდე. ტესტირებული, გარანტიით.</p>
+                  <a class="btn btn--ghost" href="#builds">ნახე კონფიგურაციები</a>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="nav__item"><a class="nav__link" href="#builds">PC აწყობა</a></li>
+          <li class="nav__item"><a class="nav__link" href="#deals">აქციები</a></li>
+          <li class="nav__item"><a class="nav__link" href="#guides">ბლოგი</a></li>
+        </ul>
+      </nav>
+
+      <div class="header__actions">
+        <button type="button" class="icon-btn" aria-label="ძებნა" data-search-open>
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
+          <kbd>⌘K</kbd>
+        </button>
+        <a class="icon-btn" href="#account" aria-label="ანგარიში">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" /></svg>
+        </a>
+        <button type="button" class="icon-btn icon-btn--cart" aria-label="კალათა" data-cart-open>
+          <svg viewBox="0 0 24 24"><path d="M3 4h2l2.5 11h11L21 7H6.2" /><circle cx="9" cy="19" r="1.5" /><circle cx="17" cy="19" r="1.5" /></svg>
+          <span class="cart-count" data-cart-count hidden>0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===== Hero ===== -->
+    <section class="hero" id="hero" data-hero>
+      <div class="hero__bg">
+        <div class="hero__grid"></div>
+        <div class="hero__glow hero__glow--a"></div>
+        <div class="hero__glow hero__glow--b"></div>
+        <div class="hero__noise"></div>
+      </div>
+
+      <div class="hero__slides">
+        <article class="hero__slide is-active" data-slide data-accent="yellow">
+          <div class="hero__visual">
+            <div class="gpu-card">
+              <div class="gpu-card__body">
+                <div class="gpu-card__fan"></div>
+                <div class="gpu-card__fan"></div>
+                <div class="gpu-card__fan"></div>
+                <span class="gpu-card__label">GEEKSPOT // RTX 50</span>
+              </div>
+              <div class="gpu-card__bracket"></div>
+            </div>
+          </div>
+          <div class="hero__content">
+            <span class="eyebrow">ახალი თაობა</span>
+            <h1 class="hero__title">RTX 50 <span>სერია</span></h1>
+            <p class="hero__sub">სიმძლავრე, რომელიც ჩარჩოებს არ ცნობს. ASUS, MSI, GIGABYTE, Sapphire — მარაგშია.</p>
+            <div class="hero__cta">
+              <a class="btn btn--primary" href="#featured" data-cat="gpu">იყიდე ახლავე</a>
+              <a class="btn btn--outline" href="#builds">აწყობილი PC-ები</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="hero__slide" data-slide data-accent="violet">
+          <div class="hero__visual">
+            <div class="monitor-vis">
+              <div class="monitor-vis__screen"><span>240Hz · OLED</span></div>
+              <div class="monitor-vis__neck"></div>
+              <div class="monitor-vis__base"></div>
+            </div>
+          </div>
+          <div class="hero__content">
+            <span class="eyebrow">მონიტორები</span>
+            <h1 class="hero__title">OLED · 4K <span>240Hz და მეტი</span></h1>
+            <p class="hero__sub">ASUS ROG, Samsung Odyssey, Dell Alienware — სათამაშო და პროფესიონალური მონიტორები, რომლებიც ყველაფერს ცვლის.</p>
+            <div class="hero__cta">
+              <a class="btn btn--primary" href="#featured" data-cat="monitor">ნახე მონიტორები</a>
+              <a class="btn btn--outline" href="#guides">როგორ ავირჩიო</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="hero__slide" data-slide data-accent="cyan">
+          <div class="hero__visual">
+            <div class="pc-vis">
+              <div class="pc-vis__case">
+                <div class="pc-vis__glass">
+                  <div class="pc-vis__fan"></div>
+                  <div class="pc-vis__fan"></div>
+                  <div class="pc-vis__fan"></div>
+                  <div class="pc-vis__gpu"></div>
+                  <div class="pc-vis__ram"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="hero__content">
+            <span class="eyebrow">GeekSpot Builds</span>
+            <h1 class="hero__title">აწყობილი <span>შენთვის</span></h1>
+            <p class="hero__sub">სამი დონე — საოფისე, სათამაშო/სარენდერო და პრემიუმ. ხელით აწყობილი, სტრეს-ტესტირებული, 24 თვიანი გარანტიით.</p>
+            <div class="hero__cta">
+              <a class="btn btn--primary" href="#builds">კონფიგურაციები</a>
+              <a class="btn btn--outline" href="#support">კონსულტაცია</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="hero__controls container">
+        <div class="hero__dots" data-hero-dots></div>
+        <button type="button" class="hero__pause" aria-label="პაუზა" data-hero-pause>
+          <svg viewBox="0 0 24 24" class="ic-pause"><path d="M8 5v14M16 5v14" /></svg>
+          <svg viewBox="0 0 24 24" class="ic-play"><path d="M7 4l13 8-13 8z" /></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===== Dual banners ===== -->
+    <section class="duo container">
+      <a class="duo__card" href="#featured" data-cat="keyboard">
+        <div class="duo__art duo__art--keys">
+          <div class="keycaps">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+        <div class="duo__text">
+          <span class="eyebrow">პერიფერია</span>
+          <h2>მაგნიტური სვიჩები</h2>
+          <p>Hall-effect კლავიატურები — Razer, Aula, MCHOSE. 0.1 მმ აქტუაცია.</p>
+          <span class="link-arrow">გაიგე მეტი</span>
+        </div>
+      </a>
+      <a class="duo__card" href="#featured" data-cat="cooling">
+        <div class="duo__art duo__art--cool">
+          <div class="aio">
+            <div class="aio__block"><span>42°</span></div>
+            <div class="aio__tube"></div>
+            <div class="aio__rad"><i></i><i></i></div>
+          </div>
+        </div>
+        <div class="duo__text">
+          <span class="eyebrow">გაგრილება</span>
+          <h2>360 მმ AIO · LCD</h2>
+          <p>Thermalright, Zalman, DeepCool — ჩუმი და ეფექტური გაგრილება.</p>
+          <span class="link-arrow">გაიგე მეტი</span>
+        </div>
+      </a>
+    </section>
+
+    <!-- ===== Categories ===== -->
+    <section class="section container" id="categories">
+      <header class="section__head">
+        <span class="eyebrow">SHOP BY CATEGORY</span>
+        <h2 class="section__title">კატეგორიები</h2>
+      </header>
+      <div class="cat-grid" data-cat-grid></div>
+    </section>
+
+    <!-- ===== Featured products ===== -->
+    <section class="section section--tint" id="featured">
+      <div class="container">
+        <header class="section__head section__head--row">
+          <div>
+            <span class="eyebrow">LIVE INVENTORY</span>
+            <h2 class="section__title">რჩეული პროდუქტები</h2>
+          </div>
+          <p class="section__meta" data-catalog-meta>მარაგი განახლებულია</p>
+        </header>
+        <div class="tabs" role="tablist" data-featured-tabs></div>
+        <div class="product-grid" data-product-grid></div>
+        <div class="section__foot">
+          <button type="button" class="btn btn--outline" data-load-more>მეტის ჩვენება</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Feature banners (cinematic) ===== -->
+    <section class="cine container" id="deals">
+      <a class="cine__card cine__card--a" href="#featured" data-cat="headset">
+        <div class="cine__art">
+          <div class="headset">
+            <div class="headset__band"></div>
+            <div class="headset__cup headset__cup--l"></div>
+            <div class="headset__cup headset__cup--r"></div>
+          </div>
+        </div>
+        <div class="cine__text">
+          <h2>ხმა, რომელიც გაიგონებ</h2>
+          <p>Razer Kraken V4 · SteelSeries Arctis — უსადენო გეიმინგ ყურსასმენები</p>
+          <span class="btn btn--primary">იყიდე ახლავე</span>
+        </div>
+      </a>
+      <a class="cine__card cine__card--b" href="#featured" data-cat="mb">
+        <div class="cine__art">
+          <div class="pcb">
+            <i></i><i></i><i></i><i></i><i></i><i></i>
+            <div class="pcb__chip"><span>AM5</span></div>
+          </div>
+        </div>
+        <div class="cine__text">
+          <h2>AM5 · LGA1851</h2>
+          <p>დედა დაფები ახალი თაობის პროცესორებისთვის — DDR5, PCIe 5.0, Wi-Fi 7</p>
+          <span class="btn btn--primary">გაიგე მეტი</span>
+        </div>
+      </a>
+    </section>
+
+    <!-- ===== PC Builds ===== -->
+    <section class="section container" id="builds">
+      <header class="section__head">
+        <span class="eyebrow">GEEKSPOT BUILDS</span>
+        <h2 class="section__title">აწყობილი კომპიუტერები</h2>
+        <p class="section__lead">თითოეული სისტემა იწყობა ხელით, გადის 12-საათიან სტრეს-ტესტს და მოდის 24-თვიანი გარანტიით.</p>
+      </header>
+      <div class="builds">
+        <article class="build">
+          <div class="build__head">
+            <span class="build__tier">01 // საოფისე</span>
+            <h3>GS Office</h3>
+            <p class="build__price">1 490 ₾-დან</p>
+          </div>
+          <ul class="build__spec">
+            <li><span>CPU</span>Intel Core i5 / Ryzen 5</li>
+            <li><span>RAM</span>16GB DDR5</li>
+            <li><span>SSD</span>512GB NVMe</li>
+            <li><span>GPU</span>ინტეგრირებული</li>
+            <li><span>OS</span>Windows 11 Pro</li>
+          </ul>
+          <a class="btn btn--outline btn--block" href="#support">კონფიგურაცია</a>
+        </article>
+        <article class="build build--hot">
+          <span class="build__badge">ყველაზე პოპულარული</span>
+          <div class="build__head">
+            <span class="build__tier">02 // სათამაშო · სარენდერო</span>
+            <h3>GS Gaming</h3>
+            <p class="build__price">3 990 ₾-დან</p>
+          </div>
+          <ul class="build__spec">
+            <li><span>CPU</span>Ryzen 7 7800X3D / Core Ultra 7</li>
+            <li><span>RAM</span>32GB DDR5 6000</li>
+            <li><span>SSD</span>1TB NVMe Gen4</li>
+            <li><span>GPU</span>RTX 5070 / RX 9070</li>
+            <li><span>COOLING</span>240 მმ AIO</li>
+          </ul>
+          <a class="btn btn--primary btn--block" href="#support">კონფიგურაცია</a>
+        </article>
+        <article class="build">
+          <div class="build__head">
+            <span class="build__tier">03 // პრემიალური</span>
+            <h3>GS Ultimate</h3>
+            <p class="build__price">9 990 ₾-დან</p>
+          </div>
+          <ul class="build__spec">
+            <li><span>CPU</span>Ryzen 9 9950X3D / Core Ultra 9</li>
+            <li><span>RAM</span>64GB DDR5 6400</li>
+            <li><span>SSD</span>2TB NVMe Gen5</li>
+            <li><span>GPU</span>RTX 5080 / 5090</li>
+            <li><span>COOLING</span>360 მმ LCD AIO</li>
+          </ul>
+          <a class="btn btn--outline btn--block" href="#support">კონფიგურაცია</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== Brand marquee ===== -->
+    <section class="marquee" aria-label="ბრენდები">
+      <div class="marquee__track">
+        <span>ASUS</span><span>RAZER</span><span>MSI</span><span>GIGABYTE</span><span>SAPPHIRE</span><span>LOGITECH</span><span>STEELSERIES</span><span>SAMSUNG</span><span>LG</span><span>DELL</span><span>LENOVO</span><span>THERMALRIGHT</span><span>ZALMAN</span><span>DEEPCOOL</span><span>KINGSTON</span><span>TP-LINK</span>
+        <span>ASUS</span><span>RAZER</span><span>MSI</span><span>GIGABYTE</span><span>SAPPHIRE</span><span>LOGITECH</span><span>STEELSERIES</span><span>SAMSUNG</span><span>LG</span><span>DELL</span><span>LENOVO</span><span>THERMALRIGHT</span><span>ZALMAN</span><span>DEEPCOOL</span><span>KINGSTON</span><span>TP-LINK</span>
+      </div>
+    </section>
+
+    <!-- ===== Guides ===== -->
+    <section class="section container" id="guides">
+      <header class="section__head">
+        <span class="eyebrow">GUIDES, TIPS &amp; TRICKS</span>
+        <h2 class="section__title">გზამკვლევები</h2>
+        <a class="link-arrow link-arrow--accent" href="#guides">GEEKSPOT EXPLORER</a>
+      </header>
+      <div class="guides">
+        <a class="guide" href="#guides">
+          <div class="guide__art guide__art--1"><span>RTX 5070 vs 5070 Ti</span></div>
+          <div class="guide__body">
+            <span class="guide__tag">ბლოგი</span>
+            <h3>ყველა RTX 5070 ერთნაირი არ არის — AIB ბრენდები ახსნილი</h3>
+          </div>
+        </a>
+        <a class="guide" href="#guides">
+          <div class="guide__art guide__art--2"><span>850W · ATX 3.1</span></div>
+          <div class="guide__body">
+            <span class="guide__tag">გზამკვლევი</span>
+            <h3>საუკეთესო 850W კვების ბლოკი 2026 წელს</h3>
+          </div>
+        </a>
+        <a class="guide" href="#guides">
+          <div class="guide__art guide__art--3"><span>AM5 · DDR5</span></div>
+          <div class="guide__body">
+            <span class="guide__tag">აწყობა</span>
+            <h3>პირველი PC: რას უნდა მიაქციო ყურადღება დედა დაფის არჩევისას</h3>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== Newsletter ===== -->
+    <section class="newsletter" id="support">
+      <div class="container newsletter__inner">
+        <div>
+          <span class="eyebrow">NEWSLETTER</span>
+          <h2>იყავი პირველი</h2>
+          <p>სპეციალური შეთავაზებები, ახალი პროდუქტები და აწყობის რჩევები — პირდაპირ შენს ფოსტაზე.</p>
+        </div>
+        <form class="newsletter__form" data-newsletter>
+          <input type="email" placeholder="ელ. ფოსტა" required aria-label="ელ. ფოსტა" />
+          <button type="submit" class="btn btn--primary">გამოწერა</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a class="logo" href="#">
+          <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 8h16v4H12v8h8v-3h-5v-4h9v11H8z" /></svg>
+          <span class="logo__word">GEEK<em>SPOT</em></span>
+        </a>
+        <p>პრემიუმ კომპიუტერული ტექნიკა საქართველოში. აწყობა, კონსულტაცია, გარანტია.</p>
+        <div class="footer__social">
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3c-2.2 0-4 1.8-4 4v2H7v4h3v6h4v-6h3l1-4h-4V8z" /></svg></a>
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" /><circle cx="12" cy="12" r="3.5" /><circle cx="17" cy="7" r="1" /></svg></a>
+          <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3" /><path d="M10 9.5v5l4.5-2.5z" /></svg></a>
+          <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M14 4v10a3 3 0 11-3-3" /><path d="M14 4c0 2.5 2 4.5 4.5 4.5" /></svg></a>
+        </div>
+      </div>
+      <div class="footer__col">
+        <h4>მაღაზია</h4>
+        <a href="#featured">ახალი პროდუქტები</a>
+        <a href="#deals">აქციები</a>
+        <a href="#builds">აწყობილი PC</a>
+        <a href="#categories">კატეგორიები</a>
+      </div>
+      <div class="footer__col">
+        <h4>აღმოაჩინე</h4>
+        <a href="#guides">ბლოგი</a>
+        <a href="#guides">გზამკვლევები</a>
+        <a href="#builds">PC Builder</a>
+        <a href="#">GeekSpot Lab</a>
+      </div>
+      <div class="footer__col">
+        <h4>კომპანია</h4>
+        <a href="#">ჩვენ შესახებ</a>
+        <a href="#">ფილიალები</a>
+        <a href="#">კარიერა</a>
+        <a href="#">კონტაქტი</a>
+      </div>
+      <div class="footer__col">
+        <h4>მხარდაჭერა</h4>
+        <a href="#">გარანტია</a>
+        <a href="#">მიწოდება და დაბრუნება</a>
+        <a href="#">გადახდის მეთოდები</a>
+        <a href="#">წესები და პირობები</a>
+      </div>
+    </div>
+    <div class="container footer__legal">
+      <span>© 2026 GeekSpot · geekspot.ge</span>
+      <div>
+        <a href="#">კონფიდენციალურობა</a>
+        <a href="#">პირობები</a>
+        <a href="#">Cookie</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== Search overlay ===== -->
+  <div class="search" data-search hidden>
+    <div class="search__panel">
+      <div class="search__bar">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
+        <input type="search" placeholder="ძებნა — RTX 5080, Ryzen 7, 27&quot; OLED…" data-search-input autocomplete="off" />
+        <button type="button" class="search__close" aria-label="დახურვა" data-search-close>ESC</button>
+      </div>
+      <div class="search__results" data-search-results>
+        <p class="search__hint">დაიწყე წერა — ვეძებთ ბრენდში, დასახელებასა და SKU-ში</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Cart drawer ===== -->
+  <aside class="cart" data-cart hidden aria-label="კალათა">
+    <div class="cart__panel">
+      <header class="cart__head">
+        <h3>კალათა</h3>
+        <button type="button" class="icon-btn" aria-label="დახურვა" data-cart-close>
+          <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </header>
+      <div class="cart__items" data-cart-items></div>
+      <footer class="cart__foot">
+        <div class="cart__total"><span>ჯამი</span><strong data-cart-total>0 ₾</strong></div>
+        <button type="button" class="btn btn--primary btn--block">შეკვეთის გაფორმება</button>
+      </footer>
+    </div>
+  </aside>
+
+  <div class="toast" data-toast hidden></div>
+
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>

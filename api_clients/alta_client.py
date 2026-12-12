@@ -180,7 +180,8 @@ class AltaClient:
         category_raw = str(row.get("category") or "").strip()
         category = self._identify_category(name, category_raw)
 
-        sku = str(row.get("item_model") or row.get("item") or "").strip()
+        sku = str(row.get("item_model") or "").strip()
+        distributor_code = str(row.get("item") or "").strip()
 
         return Product(
             brand=brand,
@@ -190,6 +191,7 @@ class AltaClient:
             rrp_price=round(price * 1.10, 2),
             category=category,
             sku=sku,
+            distributor_code=distributor_code,
         )
 
     def fetch_products(self, pc_only: bool = True) -> list[Product]:
